@@ -264,10 +264,13 @@ const toc = buildToc(headings);
         return;
       }
 
-      // Otherwise the last target whose top has passed the header line
+      // Otherwise the last heading that has reached the reading line, halfway down
+      // the window, so a section lights up once it owns the top half of the view
+      // rather than only after its heading slides under the header.
+      const readingLine = Math.max(110, window.innerHeight * 0.5);
       let current: HTMLAnchorElement | null = null;
       for (const entry of entries) {
-        if (entry.target.getBoundingClientRect().top <= 110) {
+        if (entry.target.getBoundingClientRect().top <= readingLine) {
           current = entry.link;
         } else {
           break;
