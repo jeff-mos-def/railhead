@@ -157,15 +157,23 @@ const linkedin = SOCIALS.find((s) => s.NAME === "LinkedIn");
           <ul class="flex flex-wrap gap-2" aria-label="Degrees and certifications">
             {
               degrees.map((d) => (
-                <li class="cred-chip cred-degree" title={`${d.data.degree} in ${d.data.field}, ${d.data.institution}`}>
-                  {d.data.degree} in {d.data.field.split(",")[0]}
+                <li>
+                  <a
+                    href={`/education#${d.id}`}
+                    class="cred-chip cred-degree"
+                    title={`${d.data.degree} in ${d.data.field}, ${d.data.institution}`}
+                  >
+                    {d.data.degree} in {d.data.field.split(",")[0]}
+                  </a>
                 </li>
               ))
             }
             {
               certifications.map((c) => (
-                <li class="cred-chip" title={c.data.institution}>
-                  {c.data.degree}
+                <li>
+                  <a href={`/education#${c.id}`} class="cred-chip" title={c.data.institution}>
+                    {c.data.degree}
+                  </a>
                 </li>
               ))
             }
@@ -309,6 +317,7 @@ const linkedin = SOCIALS.find((s) => s.NAME === "LinkedIn");
   }
 
   .cred-chip {
+    display: inline-block;
     border: 1px solid var(--c-line);
     border-radius: 9999px;
     padding: 0.3rem 0.8rem;
@@ -316,6 +325,12 @@ const linkedin = SOCIALS.find((s) => s.NAME === "LinkedIn");
     line-height: 1.3;
     color: var(--c-text);
     background: var(--c-surface);
+    transition: border-color 150ms ease, color 150ms ease;
+  }
+
+  .cred-chip:hover {
+    border-color: var(--c-accent);
+    color: var(--c-accent-ink);
   }
 
   .cred-degree {
