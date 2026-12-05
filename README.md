@@ -103,7 +103,6 @@ src/
 └── content.config.ts   content collection schemas
 public/img/             images referenced by posts and projects
 wrangler.jsonc          Cloudflare Workers deployment
-netlify.toml            Netlify build settings
 ```
 
 ---
@@ -201,14 +200,10 @@ expired: true                      # optional, labels it on the Education page a
 
 ## 🚢 Deployment
 
-### Cloudflare Workers
 `wrangler.jsonc` deploys the built `dist` folder as static assets under the Worker name `railhead`, and serves `404.html` for missing pages. The Worker name in the Cloudflare dashboard has to match the `name` in `wrangler.jsonc`.
 
 - **Build command:** `npx playwright install chromium && npm run build`
 - **Deploy command:** `npx wrangler deploy`
-
-### Netlify
-`netlify.toml` holds the Netlify build command, publish folder, and Node version.
 
 ---
 
