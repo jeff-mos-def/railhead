@@ -124,6 +124,56 @@ function formatDate(date: Date | string | number): string {
 
   .timeline-entry {
     position: relative;
+    isolation: isolate;
+  }
+
+  /* Linked from the home page career line: briefly highlight the position that was jumped to. */
+  .timeline-entry::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -0.75rem -0.75rem -0.75rem -0.75rem;
+    border-radius: 0.5rem;
+    pointer-events: none;
+    background: transparent;
+  }
+
+  .timeline-entry:target::after {
+    animation: entry-flash 2.4s ease-out;
+  }
+
+  .timeline-entry:target .timeline-dot {
+    animation: dot-pulse 1.2s ease-out 2;
+  }
+
+  @keyframes entry-flash {
+    0%,
+    40% {
+      background: color-mix(in srgb, var(--c-accent) 14%, transparent);
+    }
+    100% {
+      background: transparent;
+    }
+  }
+
+  @keyframes dot-pulse {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--c-accent) 55%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 10px transparent;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .timeline-entry:target::after {
+      animation: none;
+      background: color-mix(in srgb, var(--c-accent) 10%, transparent);
+    }
+
+    .timeline-entry:target .timeline-dot {
+      animation: none;
+    }
   }
 
   .timeline-dot {
