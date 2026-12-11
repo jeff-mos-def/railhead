@@ -4,3 +4,5 @@ pmi.org
 infoq.com
 constellationr.com
 age-of-product.com
+scrum.org
+axios.com
