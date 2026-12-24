@@ -2,7 +2,7 @@
 company: "IronArch Technology"
 role: "Program Manager - My HealtheVet"
 dateStart: 2026-10-05
-dateEnd: Current
+dateEnd: 2026-12-18
 type: work
 ---
 
