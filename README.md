@@ -157,7 +157,7 @@ draft: false                              # optional
 ---
 title: "Project Title"
 description: "Project description"
-date: "YYYY-MM-DD"                 # optional
+date: "YYYY-MM-DD"                 # optional, defaults to startDate
 startDate: "YYYY-MM-DD"
 endDate: "YYYY-MM-DD"              # optional, or "TBD"
 status: "Doing"                    # To Do, Doing, Done, OBE, or Backlog

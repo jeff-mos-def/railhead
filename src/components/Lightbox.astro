@@ -224,6 +224,22 @@
     transition: opacity 0.2s;
   }
 
+  /* The image comes later in the page, so the buttons have to be lifted above it */
+  #close-lightbox, #prev-image, #next-image {
+    z-index: 1;
+  }
+
+  /* On phones the arrows sit on the image, so they need their own background */
+  #prev-image, #next-image {
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border-radius: 9999px;
+    background: rgb(0 0 0 / 0.75);
+    font-size: 1.75rem;
+    line-height: 1;
+  }
+
   #close-lightbox:hover, #prev-image:hover, #next-image:hover {
     opacity: 1;
   }
