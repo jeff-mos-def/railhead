@@ -24,7 +24,7 @@ Scrum was designed for a specific shape of work: complex, creative, uncertain pr
  
 When the work does not fit that shape, Scrum does not just underperform. It actively creates waste. Teams spend time planning sprints they know will be blown up. They carry over the same stories for three iterations in a row. They game their velocity to account for the chaos. And eventually they stop trusting the process altogether.
 
-![Scrum / Antipattern](/img/scrum-forcing-anti-pattern.svg)
+![Before and after comparison. Before, with Scrum on service work, a sprint of three planned stories also takes on a P1 incident, service tickets, an outage, and an escalation, so 2 of 3 stories carry over and trust in the process is gone. After, with Kanban and a WIP limit of 3, work flows continuously and nothing carries over](/img/scrum-forcing-anti-pattern.svg)
  
 The fix is not "do Scrum better." The fix is to identify the shape of the work and select a delivery model that matches it.
  
@@ -42,7 +42,7 @@ Here is a practical breakdown. Most organizations have some combination of all f
  
 **Mixed project and operations.** The team has a product roadmap, but they also own production support for what they have already shipped. Half their capacity is planned, half is reactive. This is the most common scenario in the real world and the one that breaks Scrum fastest.
 
-![Four work types](/img/four-work-types-grid.svg)
+![Four work types matched to delivery models: planned product work to Scrum, interrupt-driven service work to Kanban, continuous data and infrastructure work to SLA-driven flow, and mixed project and operations work to a hybrid split](/img/four-work-types-grid.svg)
  
 ---
  
@@ -68,7 +68,7 @@ Teams running data feeds do not need sprints. They need dashboards, runbooks, an
 
 **A hybrid model with capacity allocation.** This is the hardest one, and the one that matters most. The team explicitly splits their capacity. For example, 60% toward planned sprint work and 40% reserved for operational interrupts. The sprint backlog only accounts for the planned portion. The operational portion runs on a Kanban board alongside the sprint board.
 
-![Capacity split diagram](/img/capacity-split-diagram.svg)
+![Bar chart of capacity splits for mixed teams. The recommended starting point is 60 percent planned sprint work and 40 percent operational interrupts. Product-heavy teams use 70 and 30, and ops-heavy teams use 50 and 50](/img/capacity-split-diagram.svg)
  
 This is not a compromise. It is an honest acknowledgment that the team serves two masters and the delivery model needs to reflect that reality. Without the split, the sprint commitment is a fiction and the team knows it.
  
@@ -108,7 +108,7 @@ This is where project managers earn their keep. Anyone can run a sprint board. T
  
 That means being willing to say: "We are running Scrum because that is what the organization adopted, but the nature of our work does not match the framework. Here is what I recommend instead, and here is the data to back it up."
 
-![Metrics by model](/img/metrics-by-model.svg)
+![Table of primary metrics for each delivery model. Scrum: velocity, sprint burndown, and commitment reliability. Kanban: cycle time, throughput, WIP age, and queue depth. SLA-driven flow: uptime, SLA compliance, and mean time to recover. Hybrid split: velocity, cycle time, and capacity ratio](/img/metrics-by-model.svg)
  
 It also means designing the governance around the delivery model you choose, not the other way around. Status reporting, risk management, stakeholder updates, and metrics all need to reflect how the team actually works. If the team runs Kanban, reporting on velocity is meaningless. Report on cycle time, throughput, and WIP age instead.
  
