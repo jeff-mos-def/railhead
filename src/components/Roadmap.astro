@@ -30,17 +30,19 @@ const items = sortItems((providedItems ?? defaultItems) as RoadmapItem[]);
 <style>
   .roadmap {
     /* Tokens inherit down into the child components. */
-    --hr-bg: #0d1117;
-    --hr-surface: #161b22;
-    --hr-line: #2b333d;
-    --hr-text: #e6edf3;
-    --hr-muted: #8b959f;
-    --hr-accent: #58a6ff;
-    --hr-tag-bg: #1f2630;
-    --hr-tag-text: #b7c2cd;
-    --hr-completed: #3fb950;
-    --hr-progress: #d29922;
-    --hr-planned: #8957e5;
+    --hr-bg: var(--c-surface);
+    --hr-surface: var(--c-paper);
+    --hr-line: var(--c-line);
+    --hr-text: var(--c-ink);
+    --hr-muted: var(--c-muted);
+    --hr-accent: var(--c-accent);
+    --hr-tag-bg: var(--c-surface);
+    --hr-tag-text: var(--c-text);
+    --hr-completed: #146c2e;
+    --hr-progress: #b07c00;
+    --hr-planned: #7a45d6;
+    /* How much of the status color a badge's text keeps. The rest is ink. */
+    --hr-badge-tone: 65%;
     --hr-font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
 
     display: flex;
@@ -61,6 +63,21 @@ const items = sortItems((providedItems ?? defaultItems) as RoadmapItem[]);
     width: min(72rem, calc(50vw + 50% - 1rem + var(--hr-bleed-left)));
     margin-left: calc(-1 * var(--hr-bleed-left));
     margin-right: 0;
+  }
+
+  :global(.dark) .roadmap {
+    --hr-bg: #0d1117;
+    --hr-surface: #161b22;
+    --hr-line: #2b333d;
+    --hr-text: #e6edf3;
+    --hr-muted: #8b959f;
+    --hr-accent: #58a6ff;
+    --hr-tag-bg: #1f2630;
+    --hr-tag-text: #b7c2cd;
+    --hr-completed: #3fb950;
+    --hr-progress: #d29922;
+    --hr-planned: #8957e5;
+    --hr-badge-tone: 100%;
   }
 
   /* The contents nav is hidden below this width, so there is nothing to lean away

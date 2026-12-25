@@ -9,17 +9,17 @@
     <text x="220" y="40" class="dd-head">Problem</text>
     <text x="580" y="40" class="dd-head">Solution</text>
 
-    <polygon data-phase="discover" data-default="#24405a" data-active="#3a6a96"
-      points="40,170 220,60 220,280" fill="#24405a" stroke="#0f1115" stroke-width="2"
+    <polygon data-phase="discover" data-kind="divergent"
+      points="40,170 220,60 220,280"
       tabindex="0" role="button" aria-label="Discover, divergent" aria-pressed="false" />
-    <polygon data-phase="define" data-default="#5a4524" data-active="#96703a"
-      points="220,60 400,170 220,280" fill="#5a4524" stroke="#0f1115" stroke-width="2"
+    <polygon data-phase="define" data-kind="convergent"
+      points="220,60 400,170 220,280"
       tabindex="0" role="button" aria-label="Define, convergent" aria-pressed="false" />
-    <polygon data-phase="develop" data-default="#24405a" data-active="#3a6a96"
-      points="400,170 580,60 580,280" fill="#24405a" stroke="#0f1115" stroke-width="2"
+    <polygon data-phase="develop" data-kind="divergent"
+      points="400,170 580,60 580,280"
       tabindex="0" role="button" aria-label="Develop, divergent" aria-pressed="false" />
-    <polygon data-phase="deliver" data-default="#5a4524" data-active="#96703a"
-      points="580,60 760,170 580,280" fill="#5a4524" stroke="#0f1115" stroke-width="2"
+    <polygon data-phase="deliver" data-kind="convergent"
+      points="580,60 760,170 580,280"
       tabindex="0" role="button" aria-label="Deliver, convergent" aria-pressed="false" />
 
     <text x="160" y="176" class="dd-label dd-label-discover">Discover</text>
@@ -32,9 +32,9 @@
     <text x="520" y="305" class="dd-sub">Diverge</text>
     <text x="640" y="305" class="dd-sub">Converge</text>
 
-    <line x1="762" y1="170" x2="804" y2="170" stroke="#888888" stroke-width="2" />
-    <polygon points="802,163 816,170 802,177" fill="#888888" />
-    <g fill="none" stroke="#e8e8e8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <line x1="762" y1="170" x2="804" y2="170" class="dd-arrow-line" stroke-width="2" />
+    <polygon points="802,163 816,170 802,177" class="dd-arrow-head" />
+    <g class="dd-box" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
       <polygon points="860,168 824,150 860,132 896,150" />
       <polygon points="824,150 860,168 860,210 824,192" />
       <polygon points="860,168 896,150 896,192 860,210" />
@@ -50,8 +50,8 @@
   </svg>
 
   <div class="dd-legend">
-    <span><i style="background:#3a6a96"></i>Divergent</span>
-    <span><i style="background:#96703a"></i>Convergent</span>
+    <span><i data-kind="divergent"></i>Divergent</span>
+    <span><i data-kind="convergent"></i>Convergent</span>
   </div>
 
   <div class="dd-detail" data-dd-detail>
@@ -61,36 +61,86 @@
 
 <style>
   .dd-wrap {
-    background: #14171c;
-    border: 1px solid #2a2f38;
+    /* Blue is divergent and amber is convergent, in both themes. The selected
+       phase is darker on a light page and brighter on a dark one. */
+    --dd-bg: var(--c-surface);
+    --dd-border: var(--c-line);
+    --dd-gap: var(--c-surface);
+    --dd-head: var(--c-text);
+    --dd-muted: var(--c-muted);
+    --dd-legend: var(--c-muted);
+    --dd-box: var(--c-ink);
+    --dd-focus: var(--c-ink);
+    --dd-divergent: #3a6a96;
+    --dd-divergent-on: #24405a;
+    --dd-convergent: #8a6229;
+    --dd-convergent-on: #5a4524;
+    --dd-divergent-key: #3a6a96;
+    --dd-convergent-key: #8a6229;
+    --dd-detail-bg: var(--c-paper);
+    --dd-detail-name: var(--c-ink);
+    --dd-detail-text: var(--c-text);
+
+    background: var(--dd-bg);
+    border: 1px solid var(--dd-border);
     border-radius: 10px;
     padding: 20px;
     max-width: 820px;
     margin: 1.5rem auto;
     font-family: system-ui, -apple-system, sans-serif;
   }
+  :global(.dark) .dd-wrap {
+    --dd-bg: #14171c;
+    --dd-border: #2a2f38;
+    --dd-gap: #0f1115;
+    --dd-head: #cccccc;
+    --dd-muted: #888888;
+    --dd-legend: #aaaaaa;
+    --dd-box: #e8e8e8;
+    --dd-focus: #ffffff;
+    --dd-divergent: #24405a;
+    --dd-divergent-on: #3a6a96;
+    --dd-convergent: #5a4524;
+    --dd-convergent-on: #96703a;
+    --dd-divergent-key: #3a6a96;
+    --dd-convergent-key: #96703a;
+    --dd-detail-bg: #1b1f26;
+    --dd-detail-name: #ffffff;
+    --dd-detail-text: #dddddd;
+  }
   .dd-wrap svg { width: 100%; height: auto; display: block; }
-  .dd-head { fill: #cccccc; font-size: 15px; font-weight: 600; text-anchor: middle; letter-spacing: 0.06em; }
+  .dd-head { fill: var(--dd-head); font-size: 15px; font-weight: 600; text-anchor: middle; letter-spacing: 0.06em; }
   .dd-label { fill: #ffffff; font-size: 18px; font-weight: 600; text-anchor: middle; pointer-events: none; }
-  .dd-sub { fill: #888888; font-size: 12px; text-anchor: middle; pointer-events: none; letter-spacing: 0.04em; }
-  .dd-out { fill: #cccccc; font-size: 20px; font-weight: 600; text-anchor: middle; pointer-events: none; letter-spacing: 0.02em; }
+  .dd-sub { fill: var(--dd-muted); font-size: 12px; text-anchor: middle; pointer-events: none; letter-spacing: 0.04em; }
+  .dd-out { fill: var(--dd-head); font-size: 20px; font-weight: 600; text-anchor: middle; pointer-events: none; letter-spacing: 0.02em; }
   .dd-out-stacked { display: none; }
-  .dd-wrap polygon[data-phase] { cursor: pointer; transition: fill 0.15s ease, opacity 0.15s ease; }
+  .dd-arrow-line { stroke: var(--dd-muted); }
+  .dd-arrow-head { fill: var(--dd-muted); }
+  .dd-box { stroke: var(--dd-box); }
+  .dd-wrap polygon[data-phase] { stroke: var(--dd-gap); stroke-width: 2; cursor: pointer; transition: fill 0.15s ease, opacity 0.15s ease; }
+  .dd-wrap polygon[data-kind="divergent"] { fill: var(--dd-divergent); }
+  .dd-wrap polygon[data-kind="convergent"] { fill: var(--dd-convergent); }
+  .dd-wrap polygon[data-kind="divergent"][aria-pressed="true"] { fill: var(--dd-divergent-on); }
+  .dd-wrap polygon[data-kind="convergent"][aria-pressed="true"] { fill: var(--dd-convergent-on); }
+  .dd-wrap polygon[data-phase][aria-pressed="true"] { stroke-width: 3; }
   .dd-wrap polygon[data-phase]:hover { opacity: 0.85; }
-  .dd-wrap polygon[data-phase]:focus { outline: none; stroke: #ffffff; }
+  .dd-wrap polygon[data-phase]:focus { outline: none; stroke: var(--dd-focus); }
   .dd-legend {
     display: flex; gap: 18px; justify-content: center;
-    margin: 10px 0 4px; font-size: 13px; color: #aaaaaa;
+    margin: 10px 0 4px; font-size: 13px; color: var(--dd-legend);
   }
   .dd-legend span { display: inline-flex; align-items: center; gap: 6px; }
   .dd-legend i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+  .dd-legend i[data-kind="divergent"] { background: var(--dd-divergent-key); }
+  .dd-legend i[data-kind="convergent"] { background: var(--dd-convergent-key); }
   .dd-detail {
-    margin-top: 14px; background: #1b1f26;
-    border-left: 3px solid #3a6a96; border-radius: 4px;
-    padding: 12px 16px; color: #dddddd;
+    margin-top: 14px; background: var(--dd-detail-bg);
+    border-left: 3px solid var(--dd-divergent-key); border-radius: 4px;
+    padding: 12px 16px; color: var(--dd-detail-text);
   }
-  .dd-detail :global(.dd-d-name) { color: #ffffff; font-weight: 600; font-size: 16px; margin-right: 10px; }
-  .dd-detail :global(.dd-d-type) { color: #aaaaaa; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .dd-detail[data-kind="convergent"] { border-left-color: var(--dd-convergent-key); }
+  .dd-detail :global(.dd-d-name) { color: var(--dd-detail-name); font-weight: 600; font-size: 16px; margin-right: 10px; }
+  .dd-detail :global(.dd-d-type) { color: var(--dd-legend); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
   .dd-detail :global(.dd-d-desc) { margin: 8px 0 0; line-height: 1.5; }
   /* The drawing shrinks to about a third on a phone, so its text is drawn larger there.
      The legend already explains the colors, so the small captions are dropped. */
@@ -124,28 +174,23 @@
         var regions = wrap.querySelectorAll('[data-phase]');
         var detail = wrap.querySelector('[data-dd-detail]');
         var info = {
-          discover: { name: 'Discover', type: ' Divergent thinking', color: '#3a6a96', desc: 'Open the problem space. Spend time with the people affected and gather more than you can use before you name the problem.' },
-          define: { name: 'Define', type: ' Convergent thinking', color: '#96703a', desc: 'Pull what you found into one clear statement of the problem worth solving.' },
-          develop: { name: 'Develop', type: ' Divergent thinking', color: '#3a6a96', desc: 'Generate many possible answers to the defined problem instead of settling on the first.' },
-          deliver: { name: 'Deliver', type: ' Convergent thinking', color: '#96703a', desc: 'Test the options at small scale, drop what fails, and refine the one that works.' }
+          discover: { name: 'Discover', type: ' Divergent thinking', desc: 'Open the problem space. Spend time with the people affected and gather more than you can use before you name the problem.' },
+          define: { name: 'Define', type: ' Convergent thinking', desc: 'Pull what you found into one clear statement of the problem worth solving.' },
+          develop: { name: 'Develop', type: ' Divergent thinking', desc: 'Generate many possible answers to the defined problem instead of settling on the first.' },
+          deliver: { name: 'Deliver', type: ' Convergent thinking', desc: 'Test the options at small scale, drop what fails, and refine the one that works.' }
         };
 
         function select(key) {
           if (!key || !info[key]) return;
           for (var i = 0; i < regions.length; i++) {
-            var r = regions[i];
-            r.setAttribute('fill', r.getAttribute('data-default'));
-            r.setAttribute('stroke-width', '2');
-            r.setAttribute('aria-pressed', 'false');
+            regions[i].setAttribute('aria-pressed', 'false');
           }
           var active = wrap.querySelector('[data-phase="' + key + '"]');
           if (active) {
-            active.setAttribute('fill', active.getAttribute('data-active'));
-            active.setAttribute('stroke-width', '3');
             active.setAttribute('aria-pressed', 'true');
+            detail.setAttribute('data-kind', active.getAttribute('data-kind'));
           }
           var d = info[key];
-          detail.style.borderLeftColor = d.color;
           detail.innerHTML = '<span class="dd-d-name">' + d.name + '</span> ' +
             '<span class="dd-d-type">' + d.type + '</span>' +
             '<p class="dd-d-desc">' + d.desc + '</p>';

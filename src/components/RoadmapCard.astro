@@ -67,7 +67,7 @@ const status = getStatus(item.status);
     text-transform: uppercase;
     padding: 0.2rem 0.55rem;
     border-radius: 999px;
-    color: var(--status-color);
+    color: color-mix(in srgb, var(--status-color) var(--hr-badge-tone, 100%), var(--hr-text));
     border: 1px solid color-mix(in srgb, var(--status-color) 45%, transparent);
     background: color-mix(in srgb, var(--status-color) 12%, transparent);
     white-space: nowrap;
