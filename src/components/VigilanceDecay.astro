@@ -13,7 +13,7 @@
 
   <div class="vigilance-control">
     <label data-vigilance-label>Automation reliability: 99.0%</label>
-    <input type="range" min="0" max="40" value="20" step="1" data-vigilance-slider />
+    <input type="range" min="0" max="40" value="20" step="1" aria-label="Automation reliability" data-vigilance-slider />
   </div>
 
   <div class="vigilance-stats">
@@ -289,6 +289,7 @@
         markerUndetected[index] = p.undetected;
 
         if (label) label.textContent = 'Automation reliability: ' + p.label;
+        slider.setAttribute('aria-valuetext', p.label);
         if (statFailures) statFailures.textContent = p.failures.toFixed(1);
         if (statDetection) statDetection.textContent = p.detection.toFixed(1) + '%';
         if (statUndetected) statUndetected.textContent = p.undetected.toFixed(2);

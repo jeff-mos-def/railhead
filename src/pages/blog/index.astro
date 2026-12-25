@@ -59,7 +59,7 @@ const hiddenTagCount = Math.max(0, sortedTags.length - VISIBLE_TAG_LIMIT);
             <li>
               <a href={`/tags/${t.slug}`} class="chip">
                 {t.label}
-                <span class="ml-1.5 tabular-nums opacity-70">{tagCounts.get(t.slug)}</span>
+                <span class="ml-1.5 tabular-nums">{tagCounts.get(t.slug)}</span>
               </a>
             </li>
           ))}

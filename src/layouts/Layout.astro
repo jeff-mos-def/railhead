@@ -14,6 +14,9 @@ type Props = {
 
 const { title, description, image } = Astro.props;
 
+// The home page title already starts with the site name
+const fullTitle = title.startsWith(SITE.TITLE) ? title : `${title} | ${SITE.TITLE}`;
+
 // Replace this with your actual Google Analytics ID
 const GOOGLE_ANALYTICS_ID = "G-NQ6ZWFT1NH";
 ---
@@ -21,7 +24,7 @@ const GOOGLE_ANALYTICS_ID = "G-NQ6ZWFT1NH";
 <!doctype html>
 <html lang="en">
   <head>
-    <Head title={`${title} | ${SITE.TITLE}`} description={description} image={image} />
+    <Head title={fullTitle} description={description} image={image} />
     <!-- Google Analytics -->
     <script define:vars={{ GOOGLE_ANALYTICS_ID }} is:inline>
       // Load the script programmatically

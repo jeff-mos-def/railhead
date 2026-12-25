@@ -69,6 +69,7 @@ Here is the whole flow in one picture. The resume and the job descriptions come 
 
 ```mermaid
 flowchart TD
+    accDescr: Flowchart of the resume matcher. The resume, the job descriptions, and a curated skills taxonomy feed checks on each job description, covering skills, coverage, searchability, register, discovered terms, and semantic similarity. Coverage and searchability set a composite match rate, which ranks the job descriptions. Each report goes into an export packet for an external AI tool, and the tailored resume is scanned again. Discovered terms can be added to the taxonomy.
     R["Resume<br/>PDF / DOCX / TXT"]
     J["Job descriptions<br/>each tagged Neutral / Commercial / Government"]
     T[("skills_taxonomy.yaml<br/>curated skills, aliases, register tags")]

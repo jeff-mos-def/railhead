@@ -12,8 +12,8 @@ export const SITE: Site = {
 export const SHARE_CARD = { WIDTH: 1200, HEIGHT: 630 };
 
 export const HOME: Metadata = {
-  TITLE: "Home",
-  DESCRIPTION: "Personal writing space of Jeff Camacho.",
+  TITLE: "Jeff Camacho | Agile Execution Lead",
+  DESCRIPTION: "Agile Execution Lead at Leidos in San Antonio, Texas. I write about agile delivery, project management, and helping teams work better.",
 };
 
 export const WORK = {

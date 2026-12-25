@@ -188,8 +188,8 @@
     private updateText(img: HTMLImageElement): void {
       const plain = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
       const caption = img.closest('figure')?.querySelector('figcaption')?.innerText.trim() ?? '';
-      // Mermaid diagrams all share the alt text "Diagram", which isn't worth showing
-      const alt = img.classList.contains('mermaid-diagram') ? '' : img.alt.trim();
+      // "Diagram" is the fallback for Mermaid diagrams without a description
+      const alt = img.alt === 'Diagram' ? '' : img.alt.trim();
       const description = plain(caption).includes(plain(alt)) ? '' : alt;
 
       this.caption.textContent = caption;

@@ -14,7 +14,7 @@ So this post opens in a little different way. I've taken a YouTube video I've be
 
 Here's my latest **jam**.
 
-<audio controls>
+<audio controls preload="none">
   <source src="https://dl.dropboxusercontent.com/scl/fi/xtudzlkv96ead01c36er8/PMP-Exam-Readiness_-People-Process-and-Business-Environment.mp3?rlkey=0hakttqdkt6e2gowu6crnqt83" type="audio/mp3" />
   Your browser does not support the audio element.
 </audio>
@@ -23,7 +23,7 @@ Here's my latest **jam**.
 
 ## The work continues.
 
-Lately, I’ve been diving into the core areas of the PMP exam—people, process, and business environment as dictated by the [Examination Content Outline](https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/pmp-examination-content-outline.pdf?rev=08f1694e5f7542c4a65b69e1c69700de). It’s been late nights reading, watching videos, and grinding through mock tests on Percipio. The breakdown is pretty simple on paper but, as usual, the devil’s in the details. Here’s where I’m focusing right now and what I've managed to scrape out of my brain onto digits. Enjoy.
+Lately, I’ve been diving into the core areas of the PMP exam—people, process, and business environment as dictated by the [Examination Content Outline](https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/project-management-professional-exam-outline.pdf). It’s been late nights reading, watching videos, and grinding through mock tests on Percipio. The breakdown is pretty simple on paper but, as usual, the devil’s in the details. Here’s where I’m focusing right now and what I've managed to scrape out of my brain onto digits. Enjoy.
 
 ---
 

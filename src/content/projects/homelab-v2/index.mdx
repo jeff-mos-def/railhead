@@ -163,6 +163,7 @@ External access is Cloudflare Tunnel only, an outbound connection from Node 2 to
 
 ```mermaid
 flowchart TD
+    accDescr: Diagram of a three-node homelab. Users connect over HTTPS through a Cloudflare Tunnel to Node 2, which runs the primary services and is the reverse proxy for the other two. Node 1 is the GPU machine for Ollama, Jellyfin, and Open WebUI. Node 3 runs supporting services, including Pi-hole for DNS, Vaultwarden, and Uptime Kuma. Each node has local ZFS storage, replicated between nodes.
     User["User"] -->|HTTPS| CF["Cloudflare Tunnel"]
     CF -->|outbound only| Node2
 
