@@ -7,6 +7,7 @@ import StatusBadge from "@components/StatusBadge.astro";
 import BlueskyFeed from "@components/BlueskyFeed.astro";
 import { SITE, HOME, SOCIALS } from "@consts";
 import { TAGS } from "@lib/tags";
+import { degreeTitle } from "@lib/utils";
 import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 
@@ -161,9 +162,9 @@ const linkedin = SOCIALS.find((s) => s.NAME === "LinkedIn");
                   <a
                     href={`/education#${d.id}`}
                     class="cred-chip cred-degree"
-                    title={`${d.data.degree} in ${d.data.field}, ${d.data.institution}`}
+                    title={`${degreeTitle(d.data.degree, d.data.field)}, ${d.data.institution}`}
                   >
-                    {d.data.degree} in {d.data.field.split(",")[0]}
+                    {degreeTitle(d.data.degree, d.data.field?.split(",")[0])}
                   </a>
                 </li>
               ))

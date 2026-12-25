@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/Container.astro";
 import { EDUCATION } from "@consts";
+import { degreeTitle } from "@lib/utils";
 
 const educationEntries = await getCollection("education");
 
@@ -89,7 +90,7 @@ const sections = [
                     <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                       {/* The id sits on the heading so search can link straight to an entry */}
                       <h3 id={entry.id} class="entry-title scroll-mt-[7.5rem]">
-                        {entry.data.type === "education" ? `${entry.data.degree} in ${entry.data.field}` : entry.data.degree}
+                        {entry.data.type === "education" ? degreeTitle(entry.data.degree, entry.data.field) : entry.data.degree}
                       </h3>
                       {entry.data.expired && <span class="expired-badge">Expired</span>}
                     </div>

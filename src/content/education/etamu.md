@@ -1,7 +1,6 @@
 ---
 institution: "East Texas A&M University"
-degree: "Master of Business"
-field: "Administration"
+degree: "Master of Business Administration"
 dateStart: 2022
 dateEnd: 2023
 type: "education"

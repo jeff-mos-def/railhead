@@ -48,6 +48,9 @@ function buildToc(raw: { depth: number; slug: string; text: string }[]) {
 }
 
 const toc = buildToc(headings);
+
+// Dates are only a forecast until the project is done
+const done = project.data.status === "Done";
 ---
 
 <Layout title={project.data.title} description={project.data.description}>
@@ -76,11 +79,11 @@ const toc = buildToc(headings);
         )}
         <dl class="animate grid gap-x-8 gap-y-2 border-y border-line py-4 text-sm sm:grid-cols-2" data-pagefind-ignore>
           <div>
-            <dt class="text-muted">Projected start</dt>
+            <dt class="text-muted">{done ? "Start" : "Projected start"}</dt>
             <dd class="text-ink"><FormattedDate date={project.data.startDate ?? new Date()} /></dd>
           </div>
           <div>
-            <dt class="text-muted">Projected end</dt>
+            <dt class="text-muted">{done ? "End" : "Projected end"}</dt>
             <dd class="text-ink">
               {project.data.endDate !== "TBD"
                 ? <FormattedDate date={project.data.endDate ?? new Date()} />

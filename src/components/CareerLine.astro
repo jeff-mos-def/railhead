@@ -25,11 +25,11 @@ const year = (d: Date) => d.toLocaleDateString("en-US", { year: "numeric", timeZ
             <span class="station-year">{year(entry.data.dateStart)}</span>
             <span class="station-dot" aria-hidden="true" />
             <a href={`/work#${entry.id}`} class="station-body group">
-              <span class="station-company">{entry.data.company}</span>
-              <span class="station-role">
-                {entry.data.role}
+              <span class="station-company">
+                {entry.data.company}
                 {current && <span class="station-now">Current</span>}
               </span>
+              <span class="station-role">{entry.data.role}</span>
             </a>
           </li>
         );
@@ -122,10 +122,12 @@ const year = (d: Date) => d.toLocaleDateString("en-US", { year: "numeric", timeZ
 
   .station-now {
     display: inline-block;
-    margin-left: 0.4rem;
+    margin-left: 0.25rem;
     padding: 0 0.4rem;
+    vertical-align: 0.1em;
     border-radius: 9999px;
     font-size: 0.7rem;
+    font-weight: 400;
     line-height: 1.2rem;
     color: var(--c-accent-ink);
     background: var(--c-accent-wash);
