@@ -46,7 +46,12 @@
     "prettier-plugin-tailwindcss": "^0.6.8"
   },
   "overrides": {
-    "yaml": "2.8.3"
+    "yaml": "2.8.3",
+    "postcss-selector-parser": "^6.1.6",
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.0",
+    "katex": "^0.18.2"
   },
   "allowScripts": {
     "sharp@0.34.5": true,
