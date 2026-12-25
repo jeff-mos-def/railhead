@@ -1,0 +1,23 @@
+---
+// Names embedded Bluesky posts for screen readers. Bluesky's script swaps each
+// quoted post for an <iframe> without a title after the page loads.
+---
+
+<script>
+  const observer = new MutationObserver(addTitles);
+
+  function addTitles() {
+    document
+      .querySelectorAll<HTMLIFrameElement>(".bluesky-embed iframe:not([title])")
+      .forEach((frame) => (frame.title = "Bluesky post"));
+  }
+
+  // Fires on the first load and after every client-side navigation
+  document.addEventListener("astro:page-load", () => {
+    observer.disconnect();
+    const article = document.querySelector("article:has(.bluesky-embed)");
+    if (!article) return;
+    addTitles();
+    observer.observe(article, { childList: true, subtree: true });
+  });
+</script>

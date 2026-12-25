@@ -19,7 +19,7 @@ The part that stuck with me wasn’t the record or the trophy. It was how calm h
 ---
 
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; height: auto;">
-  <iframe src="https://www.youtube.com/embed/6bKoORH2sY4" 
+  <iframe src="https://www.youtube.com/embed/6bKoORH2sY4" title="Video: Rory McIlroy wins the 2025 Masters" 
           style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" 
           frameborder="0" allowfullscreen>
   </iframe>

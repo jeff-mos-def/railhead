@@ -34,7 +34,8 @@
     holder.innerHTML = svgMarkup;
     const svg = holder.querySelector("svg");
     const img = document.createElement("img");
-    img.alt = "Diagram";
+    // The accDescr line in the diagram source becomes the alt text
+    img.alt = svg?.querySelector(":scope > desc")?.textContent?.trim() || "Diagram";
     img.className = "mermaid-diagram";
     if (!svg) return img;
 

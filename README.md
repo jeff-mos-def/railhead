@@ -158,6 +158,15 @@ Put the image on a line of its own. The alt text goes in the brackets and the ca
 ```
 Leave out the quoted part for no caption. Clicking the image enlarges it and shows both. Galleries take a list of images, each with a `src` and an `alt`.
 
+Mermaid diagrams get their alt text from an `accDescr:` line, placed right after the `flowchart` line:
+````markdown
+```mermaid
+flowchart LR
+    accDescr: What the diagram shows, for people who can't see it
+    A[Start] --> B[Finish]
+```
+````
+
 ### Projects
 `src/content/projects/<folder>/index.md` or `index.mdx`
 ```markdown

@@ -9,6 +9,7 @@ import PostNavigation from "@components/PostNavigation.astro";
 import Giscus from "@components/Giscus.astro";
 import Lightbox from "@components/Lightbox.astro";
 import Mermaid from "@components/Mermaid.astro";
+import EmbedTitles from "@components/EmbedTitles.astro";
 import TagChips from "@components/TagChips.astro";
 
 export async function getStaticPaths() {
@@ -194,6 +195,7 @@ const toc = buildToc(headings);
     </div>
     <Lightbox />
     <Mermaid />
+    <EmbedTitles />
   </Container>
 </Layout>
 

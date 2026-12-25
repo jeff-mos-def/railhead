@@ -87,6 +87,7 @@ You do not need a consultant for this. Track three things for two weeks.
 ```mermaid
 %%{init: {'theme': 'dark', 'themeVariables': {'primaryColor': '#2a2860', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#7B74E0', 'lineColor': '#aaaaaa', 'secondaryColor': '#1a1a2e', 'tertiaryColor': '#1a1a2e', 'edgeLabelBackground': '#1a1a2e', 'clusterBkg': '#1a1a2e', 'titleColor': '#ffffff', 'fontFamily': 'Georgia, serif'}}}%%
 flowchart LR
+    accDescr: Flowchart for choosing a delivery model by how work arrives. If 30 percent or less is unplanned and you can predict next sprint's work, use Scrum. If you can't predict it, use a Scrum and Kanban hybrid if you own production support for shipped work, or Kanban if you don't. If more than 30 percent is unplanned, use Kanban for tickets from users or customers, or an SLA-driven flow model for monitoring feeds and pipelines.
     A([How does<br/>work arrive?]) --> B{More than 30%<br/>unplanned?}
     B -- No --> C{Can you predict<br/>next sprint's work?}
     B -- Yes --> D{Is it ticket-based<br/>or system-based?}
