@@ -1,19 +1,30 @@
 <div id="lightbox" class:list={[
   'lightbox fixed inset-0 z-50',
-  'flex items-center justify-center',
+  'flex flex-col',
   'bg-black bg-opacity-90',
   'hidden' // Initial state
 ]}>
   <button id="close-lightbox" class="absolute top-4 right-4 text-white text-2xl">&times;</button>
-  <button id="prev-image" class="absolute left-4 text-white text-4xl">&larr;</button>
-  <button id="next-image" class="absolute right-4 text-white text-4xl">&rarr;</button>
-  <img id="lightbox-image" src="" alt="" class="max-h-[90vh] max-w-[90vw] object-contain scale-95 opacity-0 cursor-pointer">
+  <div id="lightbox-stage" class="relative flex min-h-0 flex-1 items-center justify-center py-4">
+    <button id="prev-image" class="absolute left-4 text-white text-4xl">&larr;</button>
+    <button id="next-image" class="absolute right-4 text-white text-4xl">&rarr;</button>
+    <img id="lightbox-image" src="" alt="" class="max-h-full max-w-[90vw] object-contain scale-95 opacity-0 cursor-pointer">
+  </div>
+  <div id="lightbox-text">
+    <p id="lightbox-caption"></p>
+    <!-- Screen readers already get this from the image's alt text -->
+    <p id="lightbox-description" aria-hidden="true"></p>
+  </div>
 </div>
 
 <script>
   class LightboxHandler {
     readonly lightbox: HTMLElement;
+    private stage: HTMLElement;
     private lightboxImg: HTMLImageElement;
+    private text: HTMLElement;
+    private caption: HTMLElement;
+    private description: HTMLElement;
     private closeBtn: HTMLButtonElement;
     private prevBtn: HTMLButtonElement;
     private nextBtn: HTMLButtonElement;
@@ -24,7 +35,11 @@
 
     constructor(lightbox: HTMLElement) {
       this.lightbox = lightbox;
+      this.stage = document.getElementById('lightbox-stage') as HTMLElement;
       this.lightboxImg = document.getElementById('lightbox-image') as HTMLImageElement;
+      this.text = document.getElementById('lightbox-text') as HTMLElement;
+      this.caption = document.getElementById('lightbox-caption') as HTMLElement;
+      this.description = document.getElementById('lightbox-description') as HTMLElement;
       this.closeBtn = document.getElementById('close-lightbox') as HTMLButtonElement;
       this.prevBtn = document.getElementById('prev-image') as HTMLButtonElement;
       this.nextBtn = document.getElementById('next-image') as HTMLButtonElement;
@@ -111,7 +126,7 @@
       });
 
       this.lightbox.addEventListener('click', (e: MouseEvent) => {
-        if (e.target === this.lightbox) {
+        if (e.target === this.lightbox || e.target === this.stage) {
           e.preventDefault();
           e.stopPropagation();
           this.closeLightbox();
@@ -169,6 +184,22 @@
       }, 200);
     }
 
+    /** Shows the caption, then the alt text unless the caption already says the same thing. */
+    private updateText(img: HTMLImageElement): void {
+      const plain = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      const caption = img.closest('figure')?.querySelector('figcaption')?.innerText.trim() ?? '';
+      // Mermaid diagrams all share the alt text "Diagram", which isn't worth showing
+      const alt = img.classList.contains('mermaid-diagram') ? '' : img.alt.trim();
+      const description = plain(caption).includes(plain(alt)) ? '' : alt;
+
+      this.caption.textContent = caption;
+      this.caption.hidden = !caption;
+      this.description.textContent = description;
+      this.description.hidden = !description;
+      this.text.hidden = !caption && !description;
+      this.text.scrollTop = 0;
+    }
+
     private updateImage(): void {
       const currentImg = this.images[this.currentIndex];
       
@@ -177,6 +208,7 @@
       
       this.lightboxImg.src = currentImg.src;
       this.lightboxImg.alt = currentImg.alt;
+      this.updateText(currentImg);
       
       setTimeout(() => {
         this.lightboxImg.classList.remove('scale-95', 'opacity-0');
@@ -221,18 +253,14 @@
 
   #close-lightbox, #prev-image, #next-image {
     cursor: pointer;
-    padding: 1rem;
     opacity: 0.8;
     transition: opacity 0.2s;
   }
 
-  /* The image comes later in the page, so the buttons have to be lifted above it */
+  /* The image comes later in the page, so the buttons have to be lifted above it.
+     They can sit on top of it, so they need their own background. */
   #close-lightbox, #prev-image, #next-image {
     z-index: 1;
-  }
-
-  /* On phones the arrows sit on the image, so they need their own background */
-  #prev-image, #next-image {
     width: 3rem;
     height: 3rem;
     padding: 0;
@@ -240,6 +268,35 @@
     background: rgb(0 0 0 / 0.75);
     font-size: 1.75rem;
     line-height: 1;
+  }
+
+  #lightbox-text {
+    flex: none;
+    max-height: 35vh;
+    overflow-y: auto;
+    padding: 0.25rem 1.25rem 1.5rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  #lightbox-text p {
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+
+  #lightbox-caption {
+    color: #fff;
+    font-size: 0.95rem;
+    white-space: pre-line;
+  }
+
+  #lightbox-description {
+    color: #b8c0cc;
+  }
+
+  #lightbox-caption:not([hidden]) + #lightbox-description {
+    margin-top: 0.35rem;
   }
 
   #close-lightbox:hover, #prev-image:hover, #next-image:hover {

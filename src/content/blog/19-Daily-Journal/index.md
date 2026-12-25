@@ -28,7 +28,7 @@ Top 3 Priorities for Today:
 **Photo of the Day:**
 
 <figure>
-  <img src="https://cdn.fstoppers.com/styles/xlarge/s3/photos/457479/06/06/09be29520abac62f010991444cdf126d.jpeg" alt="A view from up high turns towering sand dunes into a study of line and shape. The rising sun delivers a world of opposites—light and shadow—into the vast back country of Great Sand Dunes National Park. Photograph: Oded Balilty/AP">
+  <img src="https://cdn.fstoppers.com/styles/xlarge/s3/photos/457479/06/06/09be29520abac62f010991444cdf126d.jpeg" alt="Smooth sand dunes in low sun, with a pale ridge curving between one side in warm light and the other in deep blue shadow">
   <figcaption style="text-align: center; font-size: 0.9rem; color: var(--c-muted); margin-top: 0.5rem;">
     A view from up high turns towering sand dunes into a study of line and shape. The rising sun delivers a world of opposites—light and shadow—into the vast back country of Great Sand Dunes National Park.
     Photograph by Oded Balilty/AP
