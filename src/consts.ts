@@ -47,7 +47,7 @@ export const SOCIALS: Socials = [
     HREF: "https://www.linkedin.com/in/jeff-camacho",
   },
   {
-    NAME: "BlueSky",
+    NAME: "Bluesky",
     HREF: "https://bsky.app/profile/jeffcamacho.com",
   },
   {

@@ -123,6 +123,15 @@ main {
   @apply flex-1 pb-24 pt-32;
 }
 
+/* Even out wrapped titles so the last line isn't left with a single word. */
+h1,
+h2,
+h3,
+.post-title,
+.project-title {
+  text-wrap: balance;
+}
+
 /* Display type: Archivo pushed wide and heavy. Used for page titles and the name. */
 .display {
   font-family: var(--font-sans);
@@ -212,6 +221,24 @@ article.reading > :is(ul, ol) li {
 article.reading > :is(h2, h3, h4) {
   margin-top: 2.25em;
 }
+/* Long names and settings wrap instead of pushing the page wider than a phone. */
+article.reading {
+  overflow-wrap: break-word;
+}
+/* Embedded videos keep their shape and shrink to fit. */
+article.reading iframe[src*="youtube.com/embed"][width] {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+/* On phones a wide table scrolls sideways on its own, not the whole page. */
+@media (max-width: 639px) {
+  article.reading > table {
+    display: block;
+    overflow-x: auto;
+  }
+}
 /* Many posts open with a "---" rule; the header already separates them from the body. */
 article.reading > hr:first-child {
   display: none;
@@ -276,6 +303,30 @@ html.scrolled #back-to-top {
 .thin-scroll::-webkit-scrollbar-thumb {
   background-color: var(--c-line-strong);
   border-radius: 9999px;
+}
+
+/* Filter checkboxes in the site's own colors, light and dark */
+.filter-box {
+  @apply grid size-3.5 shrink-0 cursor-pointer appearance-none place-content-center rounded-[3px] border border-muted bg-surface;
+}
+.filter-box::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--c-paper);
+  clip-path: polygon(14% 47%, 4% 60%, 40% 92%, 98% 20%, 85% 9%, 39% 68%);
+  opacity: 0;
+}
+.filter-box:checked {
+  @apply border-accent bg-accent;
+}
+.filter-box:checked::before {
+  opacity: 1;
+}
+@media (forced-colors: active) {
+  .filter-box {
+    appearance: auto;
+  }
 }
 
 /* Sidebar nav links and the active TOC entry */

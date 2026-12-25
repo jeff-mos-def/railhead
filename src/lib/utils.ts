@@ -19,3 +19,8 @@ export function readingTime(html: string) {
   const readingTimeMinutes = (wordCount / 200 + 1).toFixed();
   return `${readingTimeMinutes} min read`;
 }
+
+/** "Bachelor of Science in Electrical Engineering", or just the degree when it has no field. */
+export function degreeTitle(degree: string, field?: string) {
+  return field ? `${degree} in ${field}` : degree;
+}

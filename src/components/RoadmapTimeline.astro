@@ -122,7 +122,11 @@ const lanes = trackNames.map((name) => {
     if (row) row.push(entry);
     else rows.push([entry]);
   }
-  return { name, rows };
+  const bars = laneItems.map((entry) => ({
+    ...entry,
+    row: rows.findIndex((row) => row.includes(entry)),
+  }));
+  return { name, bars, rowCount: rows.length };
 });
 ---
 
@@ -194,23 +198,19 @@ const lanes = trackNames.map((name) => {
       {lanes.map((lane) => (
         <section class="rm__lane" aria-label={lane.name}>
           <h3 class="rm__lane-name">{lane.name}</h3>
-          <div class="rm__lane-rows">
-            {lane.rows.map((row) => (
-              <div class="rm__row">
-                {row.map(({ item, start, end }) => (
-                  <button
-                    type="button"
-                    class="rm__bar"
-                    data-bar={item.id}
-                    data-provisional={getStatus(item.status).provisional ? 'true' : undefined}
-                    aria-pressed="false"
-                    style={`${statusVar(item.status)}left:${pct(start)}%;width:${((end - start) / span) * 100}%`}
-                    title={`${item.title}, ${dateLabel(item)}, ${getStatus(item.status).label}`}
-                  >
-                    <span class="rm__bar-label">{item.title}</span>
-                  </button>
-                ))}
-              </div>
+          <div class="rm__lane-rows" data-lane style={`--rows:${lane.rowCount}`}>
+            {lane.bars.map(({ item, start, end, row }) => (
+              <button
+                type="button"
+                class="rm__bar"
+                data-bar={item.id}
+                data-provisional={getStatus(item.status).provisional ? 'true' : undefined}
+                aria-pressed="false"
+                style={`${statusVar(item.status)}--row:${row};left:${pct(start)}%;width:${((end - start) / span) * 100}%`}
+                title={`${item.title}, ${dateLabel(item)}, ${getStatus(item.status).label}`}
+              >
+                <span class="rm__bar-label">{item.title}</span>
+              </button>
             ))}
           </div>
         </section>
@@ -430,20 +430,16 @@ const lanes = trackNames.map((name) => {
     color: var(--hr-muted);
   }
 
+  /* Each bar picks its own row, which the script updates to make room for names. */
   .rm__lane-rows {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-
-  .rm__row {
+    --row-step: 2.35rem;
     position: relative;
-    height: 2rem;
+    height: calc(var(--rows, 1) * var(--row-step) - 0.35rem);
   }
 
   .rm__bar {
     position: absolute;
-    top: 0;
+    top: calc(var(--row, 0) * var(--row-step));
     height: 2rem;
     min-width: 1.5rem;
     display: flex;
@@ -476,6 +472,44 @@ const lanes = trackNames.map((name) => {
     white-space: nowrap;
   }
 
+  /* A name too long for its bar is written beside it instead of being cut off. */
+  .rm__bar[data-label='after'],
+  .rm__bar[data-label='before'] {
+    overflow: visible;
+  }
+
+  .rm__bar[data-label='after'] .rm__bar-label,
+  .rm__bar[data-label='before'] .rm__bar-label {
+    position: absolute;
+    overflow: visible;
+  }
+
+  .rm__bar[data-label='after'] .rm__bar-label {
+    left: calc(100% + 0.4rem);
+  }
+
+  .rm__bar[data-label='before'] .rm__bar-label {
+    right: calc(100% + 0.4rem);
+  }
+
+  /* With no room beside the bars, as on a phone, names sit above them. */
+  .rm__lane-rows[data-names='above'] {
+    --row-step: 3.1rem;
+  }
+
+  .rm__bar[data-label='above'] {
+    top: calc(var(--row, 0) * var(--row-step) + 1.35rem);
+    height: 1.25rem;
+    overflow: visible;
+  }
+
+  .rm__bar[data-label='above'] .rm__bar-label {
+    position: absolute;
+    bottom: calc(100% + 0.2rem);
+    left: var(--label-shift, 0px);
+    overflow: visible;
+  }
+
   .rm__bar:hover,
   .rm__bar[aria-pressed='true'] {
     background: color-mix(in srgb, var(--status-color) 38%, var(--hr-surface));
@@ -501,8 +535,26 @@ const lanes = trackNames.map((name) => {
      month rate, so bars keep their labels and the reader pans sideways
      instead of squinting at a compressed axis. */
   @media (max-width: 46rem) {
+    /* Lane names move above their bars. Beside them they would cover the bars
+       as the chart is panned, and take a quarter of the screen. */
     .rm {
-      --lane-gutter: 5.5rem;
+      --lane-gutter: 0rem;
+    }
+
+    .rm__lane {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.25rem;
+    }
+
+    .rm__lane-name {
+      justify-self: start;
+    }
+
+    /* Dates start at their line, so the first is not cut off by the edge. */
+    .rm__tick {
+      transform: none;
+      font-size: 0.66rem;
+      letter-spacing: 0;
     }
 
     .rm__inner {
@@ -543,12 +595,9 @@ const lanes = trackNames.map((name) => {
   const MAX_ZOOM = 8;
   const STEP = 0.5;
 
-  /* Narrow screens open zoomed in and centred on Now. At 1x a phone shows
-     the whole span at 46px per month, which is too dense to read, so the
-     useful starting view is a few months either side of today. Matches the
-     46rem threshold the stylesheet uses. */
+  /* Matches the 46rem threshold the stylesheet uses. */
   const NARROW_QUERY = '(max-width: 46rem)';
-  const NARROW_INITIAL_ZOOM = 6;
+  const isNarrow = () => window.matchMedia(NARROW_QUERY).matches;
 
   function initRoadmapChart(root: HTMLElement) {
     const bars = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-bar]'));
@@ -594,6 +643,79 @@ const lanes = trackNames.map((name) => {
       const axis = inner!.querySelector<HTMLElement>('.rm__axis');
       const height = inner!.offsetHeight - (axis?.offsetHeight ?? 0);
       root.style.setProperty('--rm-chart-height', `${Math.max(height, 0)}px`);
+    }
+
+    /**
+     * Puts each name inside its bar when it fits and beside it when it does not,
+     * or above it when there is no room beside it, then stacks the lane so nothing overlaps.
+     * All reads happen before any writes.
+     */
+    const lanes = Array.from(root.querySelectorAll<HTMLElement>('[data-lane]'));
+    function layoutLabels() {
+      const BAR_PADDING = 22;
+      const LABEL_GAP = 8;
+      const CLEARANCE = 12;
+      const narrow = isNarrow();
+
+      const plans = lanes.map((lane) => {
+        const laneWidth = lane.offsetWidth;
+        const rows: { from: number; to: number }[][] = [];
+        const sizes = Array.from(lane.querySelectorAll<HTMLButtonElement>('[data-bar]')).map(
+          (bar) => ({
+            bar,
+            left: bar.offsetLeft,
+            right: bar.offsetLeft + bar.offsetWidth,
+            border: bar.clientLeft,
+            // scrollWidth is rounded, so allow a pixel for the part it drops.
+            text: (bar.querySelector<HTMLElement>('.rm__bar-label')?.scrollWidth ?? 0) + 1,
+          })
+        );
+        // One name with no room on either side moves the whole lane's names above.
+        const above =
+          narrow ||
+          sizes.some(({ left, right, text }) => {
+            const beside = LABEL_GAP + text;
+            const inside = text + BAR_PADDING <= right - left;
+            return !inside && right + beside > laneWidth && left - beside < 0;
+          });
+        const placed = sizes.map(({ bar, left, right, border, text }) => {
+          const beside = LABEL_GAP + text;
+          let from = left;
+          let to = right;
+          let side = 'inside';
+          let shift = 0;
+          if (above) {
+            // Lines up with the bar, or slides left to stay on screen.
+            side = 'above';
+            const start = Math.max(0, Math.min(from, laneWidth - text));
+            shift = start - from - border;
+            from = Math.min(from, start);
+            to = Math.max(to, start + text + CLEARANCE);
+          } else if (text + BAR_PADDING > to - from) {
+            side = to + beside > laneWidth && from - beside >= 0 ? 'before' : 'after';
+            if (side === 'before') from -= beside + CLEARANCE;
+            else to += beside + CLEARANCE;
+          }
+          let row = rows.findIndex((taken) =>
+            // A pixel of slack, because back-to-back bars round to touching edges.
+            taken.every((other) => to <= other.from + 1 || from >= other.to - 1)
+          );
+          if (row === -1) row = rows.push([]) - 1;
+          rows[row].push({ from, to });
+          return { bar, side, shift, row };
+        });
+        return { lane, above, placed, count: rows.length };
+      });
+
+      plans.forEach(({ lane, above, placed, count }) => {
+        lane.style.setProperty('--rows', String(count));
+        lane.dataset.names = above ? 'above' : 'beside';
+        placed.forEach(({ bar, side, shift, row }) => {
+          bar.dataset.label = side;
+          bar.style.setProperty('--label-shift', `${shift}px`);
+          bar.style.setProperty('--row', String(row));
+        });
+      });
     }
 
     /** Width in pixels of the plotted area, excluding the lane gutter. */
@@ -659,6 +781,7 @@ const lanes = trackNames.map((name) => {
       requestAnimationFrame(() => {
         if (!chartVisible()) return;
         updateTickDensity();
+        layoutLabels();
         sizeGridlines();
         if (fraction !== null) centreOn(fraction);
       });
@@ -690,17 +813,21 @@ const lanes = trackNames.map((name) => {
     const observer = new ResizeObserver(() => {
       if (!chartVisible()) return;
       updateTickDensity();
+      layoutLabels();
       sizeGridlines();
     });
     observer.observe(inner);
 
-    const narrow =
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia(NARROW_QUERY).matches;
+    // Name widths change once the site font arrives, so measure again then.
+    document.fonts?.ready.then(() => {
+      if (!chartVisible()) return;
+      layoutLabels();
+      sizeGridlines();
+    });
 
-    // recentre is on for the narrow case so the first paint lands on Now
-    // rather than at the start of the domain.
-    applyZoom(narrow ? NARROW_INITIAL_ZOOM : MIN_ZOOM, narrow);
+    // A long roadmap is wider than a narrow screen, so it opens on Now. One that is
+    // entirely in the past or future has no Now, and opens at its first item.
+    applyZoom(MIN_ZOOM, isNarrow() && inner.dataset.now !== undefined);
     select(null);
   }
 

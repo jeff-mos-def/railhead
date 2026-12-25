@@ -68,7 +68,7 @@ const activeStatuses = Object.entries(groupedProjects).filter(
                           type="checkbox"
                           value={status}
                           data-status-filter
-                          class="size-3.5 flex-shrink-0 accent-[var(--c-accent)]"
+                          class="filter-box"
                         />
                         <span class="truncate text-[0.8rem]">
                           {status}
@@ -116,7 +116,8 @@ const activeStatuses = Object.entries(groupedProjects).filter(
                       </a>
                       <p class="text-[0.95rem] leading-relaxed text-text">{project.data.description}</p>
                       <p class="meta text-xs">
-                        Projected {fullDate(project.data.startDate)} to{" "}
+                        {project.data.status === "Done" ? "" : "Projected "}
+                        {fullDate(project.data.startDate)} to{" "}
                         {project.data.endDate === "TBD" || !project.data.endDate ? "TBD" : fullDate(project.data.endDate)}
                       </p>
                       {related.length > 0 && (

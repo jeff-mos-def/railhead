@@ -19,7 +19,8 @@ const education = defineCollection({
   schema: z.object({
     institution: z.string(),
     degree: z.string(),
-    field: z.string(),
+    // Left out when the degree already names it, as in "Master of Business Administration"
+    field: z.string().optional(),
     dateStart: z.number().optional(),
     dateEnd: z.union([z.number(), z.literal('Current'), z.literal('Expected 2024')]).optional(),
     type: z.enum(['education', 'certification', 'certificate']),

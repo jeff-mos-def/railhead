@@ -22,10 +22,10 @@
       points="580,60 760,170 580,280" fill="#5a4524" stroke="#0f1115" stroke-width="2"
       tabindex="0" role="button" aria-label="Deliver, convergent" aria-pressed="false" />
 
-    <text x="160" y="176" class="dd-label">Discover</text>
-    <text x="280" y="176" class="dd-label">Define</text>
-    <text x="520" y="176" class="dd-label">Develop</text>
-    <text x="640" y="176" class="dd-label">Deliver</text>
+    <text x="160" y="176" class="dd-label dd-label-discover">Discover</text>
+    <text x="280" y="176" class="dd-label dd-label-define">Define</text>
+    <text x="520" y="176" class="dd-label dd-label-develop">Develop</text>
+    <text x="640" y="176" class="dd-label dd-label-deliver">Deliver</text>
 
     <text x="160" y="305" class="dd-sub">Diverge</text>
     <text x="280" y="305" class="dd-sub">Converge</text>
@@ -42,7 +42,11 @@
       <line x1="852" y1="162" x2="878" y2="149" />
       <polygon points="834,157 845,162 845,174 834,169" />
     </g>
-    <text x="860" y="232" class="dd-out">Demo to customer</text>
+    <text x="860" y="232" class="dd-out dd-out-line">Demo to customer</text>
+    <g class="dd-out-stacked">
+      <text x="860" y="248" class="dd-out">Demo to</text>
+      <text x="860" y="282" class="dd-out">customer</text>
+    </g>
   </svg>
 
   <div class="dd-legend">
@@ -70,6 +74,7 @@
   .dd-label { fill: #ffffff; font-size: 18px; font-weight: 600; text-anchor: middle; pointer-events: none; }
   .dd-sub { fill: #888888; font-size: 12px; text-anchor: middle; pointer-events: none; letter-spacing: 0.04em; }
   .dd-out { fill: #cccccc; font-size: 20px; font-weight: 600; text-anchor: middle; pointer-events: none; letter-spacing: 0.02em; }
+  .dd-out-stacked { display: none; }
   .dd-wrap polygon[data-phase] { cursor: pointer; transition: fill 0.15s ease, opacity 0.15s ease; }
   .dd-wrap polygon[data-phase]:hover { opacity: 0.85; }
   .dd-wrap polygon[data-phase]:focus { outline: none; stroke: #ffffff; }
@@ -87,6 +92,21 @@
   .dd-detail :global(.dd-d-name) { color: #ffffff; font-weight: 600; font-size: 16px; margin-right: 10px; }
   .dd-detail :global(.dd-d-type) { color: #aaaaaa; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
   .dd-detail :global(.dd-d-desc) { margin: 8px 0 0; line-height: 1.5; }
+  /* The drawing shrinks to about a third on a phone, so its text is drawn larger there.
+     The legend already explains the colors, so the small captions are dropped. */
+  @media (max-width: 639px) {
+    .dd-wrap { padding: 14px 10px; }
+    .dd-head { font-size: 32px; letter-spacing: 0; }
+    .dd-label { font-size: 31px; }
+    .dd-label-discover { transform: translateX(-22px); }
+    .dd-label-define { transform: translateX(8px); }
+    .dd-label-develop { transform: translateX(-20px); }
+    .dd-label-deliver { transform: translateX(10px); }
+    .dd-sub { display: none; }
+    .dd-out { font-size: 31px; letter-spacing: 0; }
+    .dd-out-line { display: none; }
+    .dd-out-stacked { display: inline; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .dd-wrap polygon[data-phase] { transition: none; }
   }

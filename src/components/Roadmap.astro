@@ -63,6 +63,21 @@ const items = sortItems((providedItems ?? defaultItems) as RoadmapItem[]);
     margin-right: 0;
   }
 
+  /* The contents nav is hidden below this width, so there is nothing to lean away
+     from: sit centred, level with the text on a phone and a little wider on a tablet. */
+  @media (max-width: 1199px) {
+    .roadmap {
+      width: auto;
+      margin-inline: calc(-1 * clamp(0rem, (100vw - 100%) / 2 - 1.25rem, 2rem));
+    }
+  }
+
+  @media (max-width: 639px) {
+    .roadmap {
+      padding: 1.25rem;
+    }
+  }
+
   /* Only box-sizing is forced globally. Everything else is left to each
      component's own scoped styles, which `not-prose` keeps intact. */
   .roadmap :global(*) {
