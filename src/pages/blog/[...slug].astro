@@ -93,7 +93,11 @@ function buildToc(raw: { depth: number; slug: string; text: string }[]) {
 const toc = buildToc(headings);
 ---
 
-<Layout title={post.data.title} description={post.data.description}>
+<Layout
+  title={post.data.title}
+  description={post.data.description}
+  image={`/cards/${post.id}.png`}
+>
   <Container>
     <div data-pagefind-body>
       <div class="animate" id="top" data-pagefind-ignore>
