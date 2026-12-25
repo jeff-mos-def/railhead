@@ -3,7 +3,7 @@
 // Interactive comparison of Traditional vs Agile spending structure.
 // Fixed vertices stay locked; the variable vertex absorbs change.
 // A pressure slider models unplanned work and shows where it lands.
-// Self-contained: scoped styles, hardcoded hex, vanilla JS.
+// Self-contained: scoped styles, light and dark colors, vanilla JS.
 // Import binding must be a plain identifier (no dots), e.g.:
 //   import IronTriangle from '../../../components/IronTriangle.astro';
 ---
@@ -64,69 +64,105 @@
 
 <style>
   .it {
-    background: #14181f;
-    border: 1px solid #2a3140;
+    /* Orange is cost, green is schedule and blue is scope, in both themes. */
+    --it-bg: var(--c-surface);
+    --it-line: var(--c-line);
+    --it-edge: var(--c-line-strong);
+    --it-body: var(--c-text);
+    --it-muted: var(--c-muted);
+    --it-strong: var(--c-ink);
+    --it-tab: var(--c-paper);
+    --it-tab-text: var(--c-text);
+    --it-tab-hover: var(--c-line-strong);
+    --it-tab-on: var(--c-accent-wash);
+    --it-tab-on-line: var(--c-accent);
+    --it-track: var(--c-line);
+    --it-focus: var(--c-accent);
+    --it-cost: #b84a0c;
+    --it-schedule: #2f9460;
+    --it-scope: #1f6fa8;
+
+    background: var(--it-bg);
+    border: 1px solid var(--it-line);
     border-radius: 10px;
     padding: 1.25rem;
     margin: 2rem 0;
-    color: #dddddd;
+    color: var(--it-body);
+  }
+  :global(.dark) .it {
+    --it-bg: #14181f;
+    --it-line: #2a3140;
+    --it-edge: #2a3140;
+    --it-body: #dddddd;
+    --it-muted: #aaaaaa;
+    --it-strong: #ffffff;
+    --it-tab: #1d2430;
+    --it-tab-text: #cccccc;
+    --it-tab-hover: #4a5468;
+    --it-tab-on: #232c3c;
+    --it-tab-on-line: #5e6b85;
+    --it-track: #1d2430;
+    --it-focus: #7da7d9;
+    --it-cost: #e0833a;
+    --it-schedule: #3fa66b;
+    --it-scope: #4a9eda;
   }
   .it-modes { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.1rem; }
   .it-mode {
-    background: #1d2430;
-    border: 1px solid #2a3140;
+    background: var(--it-tab);
+    border: 1px solid var(--it-line);
     border-radius: 999px;
-    color: #cccccc;
+    color: var(--it-tab-text);
     font-size: 0.85rem;
     padding: 0.4rem 1rem;
     cursor: pointer;
     transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
   }
-  .it-mode:hover { border-color: #4a5468; }
-  .it-mode:focus-visible { outline: 2px solid #7da7d9; outline-offset: 2px; }
-  .it-mode[aria-selected="true"] { color: #ffffff; border-color: #5e6b85; background: #232c3c; }
+  .it-mode:hover { border-color: var(--it-tab-hover); }
+  .it-mode:focus-visible { outline: 2px solid var(--it-focus); outline-offset: 2px; }
+  .it-mode[aria-selected="true"] { color: var(--it-strong); border-color: var(--it-tab-on-line); background: var(--it-tab-on); }
 
   .it-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: center; }
   @media (max-width: 640px) { .it-grid { grid-template-columns: 1fr; } }
 
   .it-tri { width: 100%; height: auto; }
-  .it-edge { fill: none; stroke: #2a3140; stroke-width: 2; }
+  .it-edge { fill: none; stroke: var(--it-edge); stroke-width: 2; }
   .it-vertex circle { stroke-width: 2.5; transition: fill 0.2s ease, stroke 0.2s ease; }
-  .it-vertex .it-v-label { font-size: 13px; font-weight: 600; fill: #ffffff; }
-  .it-vertex .it-v-state { font-size: 9px; letter-spacing: 0.06em; fill: #aaaaaa; text-transform: uppercase; }
+  .it-vertex .it-v-label { font-size: 13px; font-weight: 600; fill: var(--it-strong); }
+  .it-vertex .it-v-state { font-size: 9px; letter-spacing: 0.06em; fill: var(--it-muted); text-transform: uppercase; }
 
-  .it-vertex.is-fixed circle { fill: #ffffff; stroke: #ffffff; }
-  .it-vertex.is-variable circle { fill: #14181f; stroke-dasharray: 3 3; }
-  .it-vertex[data-vertex="cost"].is-variable circle { stroke: #e0833a; }
-  .it-vertex[data-vertex="schedule"].is-variable circle { stroke: #3fa66b; }
-  .it-vertex[data-vertex="scope"].is-variable circle { stroke: #4a9eda; }
+  .it-vertex.is-fixed circle { fill: var(--it-strong); stroke: var(--it-strong); }
+  .it-vertex.is-variable circle { fill: var(--it-bg); stroke-dasharray: 3 3; }
+  .it-vertex[data-vertex="cost"].is-variable circle { stroke: var(--it-cost); }
+  .it-vertex[data-vertex="schedule"].is-variable circle { stroke: var(--it-schedule); }
+  .it-vertex[data-vertex="scope"].is-variable circle { stroke: var(--it-scope); }
 
   .it-slider-label {
     display: block;
     font-size: 0.72rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #aaaaaa;
+    color: var(--it-muted);
     margin-bottom: 0.4rem;
   }
-  .it-slider { width: 100%; accent-color: #7da7d9; margin-bottom: 1rem; }
+  .it-slider { width: 100%; accent-color: var(--it-focus); margin-bottom: 1rem; }
 
   .it-bars { display: grid; gap: 0.6rem; margin-bottom: 1rem; }
   .it-bar-row { display: grid; grid-template-columns: 70px 1fr 70px; align-items: center; gap: 0.5rem; }
-  .it-bar-name { font-size: 0.8rem; color: #cccccc; }
-  .it-bar-track { background: #1d2430; border-radius: 4px; height: 18px; overflow: hidden; }
+  .it-bar-name { font-size: 0.8rem; color: var(--it-tab-text); }
+  .it-bar-track { background: var(--it-track); border-radius: 4px; height: 18px; overflow: hidden; }
   .it-bar-fill { height: 100%; border-radius: 4px; transition: width 0.25s ease; }
-  .it-fill-cost { background: #e0833a; }
-  .it-fill-schedule { background: #3fa66b; }
-  .it-fill-scope { background: #4a9eda; }
-  .it-bar-val { font-size: 0.78rem; color: #dddddd; text-align: right; font-variant-numeric: tabular-nums; }
-  .it-bar-row.is-fixed .it-bar-val::after { content: " locked"; color: #aaaaaa; font-size: 0.66rem; }
+  .it-fill-cost { background: var(--it-cost); }
+  .it-fill-schedule { background: var(--it-schedule); }
+  .it-fill-scope { background: var(--it-scope); }
+  .it-bar-val { font-size: 0.78rem; color: var(--it-body); text-align: right; font-variant-numeric: tabular-nums; }
+  .it-bar-row.is-fixed .it-bar-val::after { content: " locked"; color: var(--it-muted); font-size: 0.66rem; }
 
   .it-readout {
     font-size: 0.85rem;
     line-height: 1.5;
-    color: #dddddd;
-    border-top: 1px solid #2a3140;
+    color: var(--it-body);
+    border-top: 1px solid var(--it-line);
     padding-top: 0.8rem;
     margin: 0;
     min-height: 3.4em;

@@ -1,7 +1,7 @@
 ---
 // ColorsOfMoney.astro
 // Interactive explorer for the big three appropriations: RDT&E, Procurement, O&M.
-// Self-contained: scoped styles, hardcoded hex colors, vanilla JS.
+// Self-contained: scoped styles, light and dark colors, vanilla JS.
 // Import into an .mdx post: import ColorsOfMoney from '../../components/ColorsOfMoney.astro';
 ---
 
@@ -75,19 +75,69 @@
 
 <style>
   .com {
-    background: #14181f;
-    border: 1px solid #2a3140;
+    /* Blue is RDT&E, green is Procurement and orange is O&M, in both themes. */
+    --com-bg: var(--c-surface);
+    --com-line: var(--c-line);
+    --com-body: var(--c-text);
+    --com-muted: var(--c-muted);
+    --com-expired: var(--c-muted);
+    --com-tab: var(--c-paper);
+    --com-tab-text: var(--c-text);
+    --com-tab-hover: var(--c-line-strong);
+    --com-tab-on: var(--c-accent-wash);
+    --com-tab-on-line: var(--c-accent);
+    --com-tab-on-text: var(--c-ink);
+    --com-focus: var(--c-accent);
+    --com-rdte: #1f6fa8;
+    --com-rdte-text: #1f6fa8;
+    --com-rdte-bar: #c5dbe9;
+    --com-proc: #2f9460;
+    --com-proc-text: #23784a;
+    --com-proc-bar: #c9e3d6;
+    --com-om: #b84a0c;
+    --com-om-text: #b84a0c;
+    --com-om-bar: #eed0c0;
+    --com-bar-text: var(--c-ink);
+    --com-dimmed: 0.6;
+
+    background: var(--com-bg);
+    border: 1px solid var(--com-line);
     border-radius: 10px;
     padding: 1.25rem 1.25rem 1rem;
     margin: 2rem 0;
-    color: #dddddd;
+    color: var(--com-body);
+  }
+  :global(.dark) .com {
+    --com-bg: #14181f;
+    --com-line: #2a3140;
+    --com-body: #dddddd;
+    --com-muted: #aaaaaa;
+    --com-expired: #6b7280;
+    --com-tab: #1d2430;
+    --com-tab-text: #cccccc;
+    --com-tab-hover: #4a5468;
+    --com-tab-on: #232c3c;
+    --com-tab-on-line: #5e6b85;
+    --com-tab-on-text: #ffffff;
+    --com-focus: #7da7d9;
+    --com-rdte: #4a9eda;
+    --com-rdte-text: #4a9eda;
+    --com-rdte-bar: #2d5f86;
+    --com-proc: #3fa66b;
+    --com-proc-text: #3fa66b;
+    --com-proc-bar: #26603f;
+    --com-om: #e0833a;
+    --com-om-text: #e0833a;
+    --com-om-bar: #8a4f22;
+    --com-bar-text: #ffffff;
+    --com-dimmed: 0.35;
   }
   .com-kicker {
     margin: 0 0 0.75rem;
     font-size: 0.75rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #aaaaaa;
+    color: var(--com-muted);
   }
   .com-tabs {
     display: flex;
@@ -99,22 +149,22 @@
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    background: #1d2430;
-    border: 1px solid #2a3140;
+    background: var(--com-tab);
+    border: 1px solid var(--com-line);
     border-radius: 999px;
-    color: #cccccc;
+    color: var(--com-tab-text);
     font-size: 0.85rem;
     padding: 0.35rem 0.9rem;
     cursor: pointer;
     transition: border-color 0.15s ease, color 0.15s ease;
   }
-  .com-tab:hover { border-color: #4a5468; }
-  .com-tab:focus-visible { outline: 2px solid #7da7d9; outline-offset: 2px; }
-  .com-tab[aria-selected="true"] { color: #ffffff; border-color: #5e6b85; background: #232c3c; }
+  .com-tab:hover { border-color: var(--com-tab-hover); }
+  .com-tab:focus-visible { outline: 2px solid var(--com-focus); outline-offset: 2px; }
+  .com-tab[aria-selected="true"] { color: var(--com-tab-on-text); border-color: var(--com-tab-on-line); background: var(--com-tab-on); }
   .com-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-  .com-dot-rdte { background: #4a9eda; }
-  .com-dot-proc { background: #3fa66b; }
-  .com-dot-om   { background: #e0833a; }
+  .com-dot-rdte { background: var(--com-rdte); }
+  .com-dot-proc { background: var(--com-proc); }
+  .com-dot-om   { background: var(--com-om); }
 
   .com-timeline { margin-bottom: 1rem; }
   .com-years {
@@ -122,13 +172,13 @@
     grid-template-columns: repeat(4, 1fr);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.7rem;
-    color: #aaaaaa;
-    border-bottom: 1px solid #2a3140;
+    color: var(--com-muted);
+    border-bottom: 1px solid var(--com-line);
     margin-bottom: 0.5rem;
     padding-bottom: 0.25rem;
   }
-  .com-expired-label { color: #6b7280; }
-  .com-row { margin: 0.4rem 0; opacity: 0.35; transition: opacity 0.2s ease; }
+  .com-expired-label { color: var(--com-expired); }
+  .com-row { margin: 0.4rem 0; opacity: var(--com-dimmed); transition: opacity 0.2s ease; }
   .com-row.is-active { opacity: 1; }
   .com-bar {
     height: 26px;
@@ -138,35 +188,35 @@
     padding-left: 0.6rem;
     min-width: 25%;
   }
-  .com-bar-rdte { background: #2d5f86; border-right: 3px solid #4a9eda; }
-  .com-bar-proc { background: #26603f; border-right: 3px solid #3fa66b; }
-  .com-bar-om   { background: #8a4f22; border-right: 3px solid #e0833a; }
+  .com-bar-rdte { background: var(--com-rdte-bar); border-right: 3px solid var(--com-rdte); }
+  .com-bar-proc { background: var(--com-proc-bar); border-right: 3px solid var(--com-proc); }
+  .com-bar-om   { background: var(--com-om-bar); border-right: 3px solid var(--com-om); }
   .com-bar-label {
     font-size: 0.75rem;
-    color: #ffffff;
+    color: var(--com-bar-text);
     white-space: nowrap;
   }
   .com-clock-note {
     font-size: 0.72rem;
-    color: #aaaaaa;
+    color: var(--com-muted);
     margin: 0.6rem 0 0;
     line-height: 1.4;
   }
 
-  .com-panel { border-top: 1px solid #2a3140; padding-top: 0.9rem; }
+  .com-panel { border-top: 1px solid var(--com-line); padding-top: 0.9rem; }
   .com-panel-title { margin: 0 0 0.6rem; font-size: 1rem; }
-  .com-title-rdte { color: #4a9eda; }
-  .com-title-proc { color: #3fa66b; }
-  .com-title-om   { color: #e0833a; }
+  .com-title-rdte { color: var(--com-rdte-text); }
+  .com-title-proc { color: var(--com-proc-text); }
+  .com-title-om   { color: var(--com-om-text); }
   .com-facts { margin: 0; display: grid; gap: 0.55rem; }
   .com-facts dt {
     font-size: 0.7rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #aaaaaa;
+    color: var(--com-muted);
     margin-bottom: 0.1rem;
   }
-  .com-facts dd { margin: 0; font-size: 0.88rem; line-height: 1.5; color: #dddddd; }
+  .com-facts dd { margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--com-body); }
 
   @media (prefers-reduced-motion: reduce) {
     .com-tab, .com-row { transition: none; }

@@ -38,11 +38,41 @@
 
 <style>
   .vigilance {
-    border: 1px solid #333333;
+    /* Blue is failures, red is undetected and gold is the detection rate, in both
+       themes. The script reads the --vd-* colors to draw the chart. */
+    --vd-bg: var(--c-surface);
+    --vd-border: var(--c-line);
+    --vd-grid: var(--c-line);
+    --vd-strong: var(--c-ink);
+    --vd-text: var(--c-text);
+    --vd-label: var(--c-text);
+    --vd-muted: var(--c-muted);
+    --vd-ring: var(--c-ink);
+    --vd-failures: #2f6fb0;
+    --vd-undetected: #b3322f;
+    --vd-detection: #b98308;
+    /* Deeper than the line, because browsers draw a black track around a light color. */
+    --vd-slider: #946200;
+
+    border: 1px solid var(--vd-border);
     border-radius: 8px;
     padding: 1.25rem;
     margin: 2rem 0;
-    background: #14161a;
+    background: var(--vd-bg);
+  }
+  :global(.dark) .vigilance {
+    --vd-bg: #14161a;
+    --vd-border: #333333;
+    --vd-grid: #2a2d33;
+    --vd-strong: #ffffff;
+    --vd-text: #dddddd;
+    --vd-label: #cccccc;
+    --vd-muted: #aaaaaa;
+    --vd-ring: #ffffff;
+    --vd-failures: #4f8ac9;
+    --vd-undetected: #c0504d;
+    --vd-detection: #d9a441;
+    --vd-slider: #d9a441;
   }
   .vigilance-head {
     display: flex;
@@ -51,12 +81,12 @@
     margin-bottom: 1rem;
   }
   .vigilance-title {
-    color: #ffffff;
+    color: var(--vd-strong);
     font-weight: 600;
     font-size: 0.95rem;
   }
   .vigilance-sub {
-    color: #aaaaaa;
+    color: var(--vd-muted);
     font-size: 0.8rem;
   }
   .chart-wrap {
@@ -71,12 +101,12 @@
     gap: 0.5rem;
   }
   .vigilance-control label {
-    color: #cccccc;
+    color: var(--vd-label);
     font-size: 0.85rem;
   }
   .vigilance-control input[type='range'] {
     width: 100%;
-    accent-color: #d9a441;
+    accent-color: var(--vd-slider);
   }
   .vigilance-stats {
     display: grid;
@@ -89,21 +119,21 @@
     flex-direction: column;
     gap: 0.2rem;
     padding: 0.6rem;
-    border: 1px solid #2a2d33;
+    border: 1px solid var(--vd-grid);
     border-radius: 6px;
   }
   .stat-value {
-    color: #ffffff;
+    color: var(--vd-strong);
     font-size: 1.1rem;
     font-weight: 600;
   }
   .stat-label {
-    color: #aaaaaa;
+    color: var(--vd-muted);
     font-size: 0.7rem;
     line-height: 1.3;
   }
   .vigilance-note {
-    color: #dddddd;
+    color: var(--vd-text);
     font-size: 0.82rem;
     margin: 1rem 0 0 0;
   }
@@ -119,6 +149,7 @@
 
 <script>
   import Chart from 'chart.js/auto';
+  import type { ChartOptions } from 'chart.js';
 
   type Point = {
     label: string;
@@ -126,6 +157,80 @@
     detection: number;
     undetected: number;
   };
+
+  type Colors = ReturnType<typeof readColors>;
+
+  /** The canvas cannot use CSS variables, so their current values are read from the styles above. */
+  function readColors(root: HTMLElement) {
+    const styles = getComputedStyle(root);
+    const read = (name: string) => styles.getPropertyValue(name).trim();
+    return {
+      failures: read('--vd-failures'),
+      undetected: read('--vd-undetected'),
+      detection: read('--vd-detection'),
+      ring: read('--vd-ring'),
+      label: read('--vd-label'),
+      muted: read('--vd-muted'),
+      grid: read('--vd-grid'),
+    };
+  }
+
+  /** Line and fill colors, in the same order as the datasets. */
+  function datasetColors(c: Colors) {
+    return [
+      { borderColor: c.failures, backgroundColor: c.failures },
+      { borderColor: c.undetected, backgroundColor: c.undetected },
+      { borderColor: c.detection, backgroundColor: c.detection },
+      { borderColor: c.ring, backgroundColor: c.failures },
+      { borderColor: c.ring, backgroundColor: c.undetected },
+      { borderColor: c.ring, backgroundColor: c.detection },
+    ];
+  }
+
+  function buildOptions(c: Colors): ChartOptions<'line'> {
+    return {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: {
+          labels: {
+            color: c.label,
+            boxWidth: 12,
+            filter: (item) => !String(item.text).startsWith('hidden-marker'),
+          },
+        },
+        tooltip: {
+          filter: (item) => !String(item.dataset.label).startsWith('hidden-marker'),
+        },
+      },
+      scales: {
+        x: {
+          title: { display: true, text: 'Automation reliability', color: c.label },
+          ticks: { color: c.muted, maxTicksLimit: 8 },
+          grid: { color: c.grid },
+        },
+        yCount: {
+          type: 'logarithmic',
+          position: 'left',
+          min: 0.4,
+          max: 150,
+          title: { display: true, text: 'Per 1,000 cycles', color: c.label },
+          ticks: { color: c.muted },
+          grid: { color: c.grid },
+        },
+        yPct: {
+          type: 'linear',
+          position: 'right',
+          min: 0,
+          max: 100,
+          title: { display: true, text: 'Detection rate', color: c.label },
+          ticks: { color: c.muted, callback: (v) => v + '%' },
+          grid: { drawOnChartArea: false },
+        },
+      },
+    };
+  }
 
   function buildPoints(): Point[] {
     const out: Point[] = [];
@@ -169,6 +274,9 @@
       const markerDetection: (number | null)[] = labels.map(() => null);
       const markerUndetected: (number | null)[] = labels.map(() => null);
 
+      const colors = readColors(root);
+      const lineColors = datasetColors(colors);
+
       const chart = new Chart(canvas, {
         type: 'line',
         data: {
@@ -177,8 +285,7 @@
             {
               label: 'Failures per 1,000',
               data: points.map((p) => p.failures),
-              borderColor: '#4f8ac9',
-              backgroundColor: '#4f8ac9',
+              ...lineColors[0],
               borderWidth: 2,
               pointRadius: 0,
               tension: 0.25,
@@ -187,8 +294,7 @@
             {
               label: 'Undetected per 1,000',
               data: points.map((p) => p.undetected),
-              borderColor: '#c0504d',
-              backgroundColor: '#c0504d',
+              ...lineColors[1],
               borderWidth: 2,
               pointRadius: 0,
               tension: 0.25,
@@ -197,8 +303,7 @@
             {
               label: 'Detection rate',
               data: points.map((p) => p.detection),
-              borderColor: '#d9a441',
-              backgroundColor: '#d9a441',
+              ...lineColors[2],
               borderWidth: 2,
               borderDash: [5, 4],
               pointRadius: 0,
@@ -208,8 +313,7 @@
             {
               label: 'Operating point',
               data: markerFailures,
-              borderColor: '#ffffff',
-              backgroundColor: '#4f8ac9',
+              ...lineColors[3],
               pointRadius: 5,
               pointBorderWidth: 2,
               showLine: false,
@@ -218,8 +322,7 @@
             {
               label: 'hidden-marker-undetected',
               data: markerUndetected,
-              borderColor: '#ffffff',
-              backgroundColor: '#c0504d',
+              ...lineColors[4],
               pointRadius: 5,
               pointBorderWidth: 2,
               showLine: false,
@@ -228,8 +331,7 @@
             {
               label: 'hidden-marker-detection',
               data: markerDetection,
-              borderColor: '#ffffff',
-              backgroundColor: '#d9a441',
+              ...lineColors[5],
               pointRadius: 5,
               pointBorderWidth: 2,
               showLine: false,
@@ -237,48 +339,7 @@
             },
           ],
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: 'index', intersect: false },
-          plugins: {
-            legend: {
-              labels: {
-                color: '#cccccc',
-                boxWidth: 12,
-                filter: (item) => !String(item.text).startsWith('hidden-marker'),
-              },
-            },
-            tooltip: {
-              filter: (item) => !String(item.dataset.label).startsWith('hidden-marker'),
-            },
-          },
-          scales: {
-            x: {
-              title: { display: true, text: 'Automation reliability', color: '#cccccc' },
-              ticks: { color: '#aaaaaa', maxTicksLimit: 8 },
-              grid: { color: '#2a2d33' },
-            },
-            yCount: {
-              type: 'logarithmic',
-              position: 'left',
-              min: 0.4,
-              max: 150,
-              title: { display: true, text: 'Per 1,000 cycles', color: '#cccccc' },
-              ticks: { color: '#aaaaaa' },
-              grid: { color: '#2a2d33' },
-            },
-            yPct: {
-              type: 'linear',
-              position: 'right',
-              min: 0,
-              max: 100,
-              title: { display: true, text: 'Detection rate', color: '#cccccc' },
-              ticks: { color: '#aaaaaa', callback: (v) => v + '%' },
-              grid: { drawOnChartArea: false },
-            },
-          },
-        },
+        options: buildOptions(colors),
       });
 
       const update = (index: number): void => {
@@ -319,6 +380,26 @@
 
       slider.addEventListener('input', () => update(Number(slider.value)));
       update(Number(slider.value));
+
+      // Redraw in the other colors when the site theme switches.
+      let wasDark = document.documentElement.classList.contains('dark');
+      const themeObserver = new MutationObserver(() => {
+        // The reader has moved to another page, so this chart is gone.
+        if (!root.isConnected) {
+          themeObserver.disconnect();
+          chart.destroy();
+          return;
+        }
+        const isDark = document.documentElement.classList.contains('dark');
+        if (isDark === wasDark) return;
+        wasDark = isDark;
+        const next = readColors(root);
+        datasetColors(next).forEach((color, i) => Object.assign(chart.data.datasets[i], color));
+        chart.options = buildOptions(next);
+        // As instant as 'none', which would leave the operating point dots in the old colors.
+        chart.update('resize');
+      });
+      themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     });
   }
 
