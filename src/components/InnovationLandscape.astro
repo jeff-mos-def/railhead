@@ -81,8 +81,8 @@ const uid = "il-" + Math.random().toString(36).slice(2, 9);
       {peaks.map((p) => (
         <g class="il-peaklabel" transform={`translate(${xToPx(p.mu).toFixed(1)} ${vToPx(value(p.mu)).toFixed(1)})`}>
           <circle r="2.5" class="il-peakdot" />
-          <text class="il-peaktext" y="-12">{p.label}</text>
-          <text class="il-peaksub" y="-1">{p.sub}</text>
+          <text class="il-peaktext" y="-19">{p.label}</text>
+          <text class="il-peaksub" y="-8">{p.sub}</text>
         </g>
       ))}
 
@@ -204,7 +204,6 @@ const uid = "il-" + Math.random().toString(36).slice(2, 9);
     font-size: 0.66rem;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    opacity: 0.7;
   }
   .il-mode.is-active {
     background: var(--il-accent-bg);
