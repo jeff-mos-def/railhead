@@ -1,6 +1,6 @@
 ---
 interface Props {
-  images: string[];
+  images: { src: string; alt: string }[];
   caption?: string;
 }
 
@@ -9,8 +9,8 @@ const { images, caption } = Astro.props as Props;
 
 <div class="gallery-box">
   <div class="gallery">
-    {images.map((image: string) => (
-      <img src={`/img/${image}`} alt={image} loading="lazy" />
+    {images.map(({ src, alt }) => (
+      <img src={`/img/${src}`} alt={alt} loading="lazy" />
     ))}
   </div>
   {caption && <div class="gallery-caption" set:html={caption} />}

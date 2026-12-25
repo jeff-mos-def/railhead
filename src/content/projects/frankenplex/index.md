@@ -18,9 +18,7 @@ I started with a Dell Optiplex 3040 MT, salvaged as an e-waste product from Good
 
 Here she was:
 
-![DO_3040_Goodwill](/img/DO_Optiplex.jpg)
-
-*Where we started: A Dell Optiplex 3040 from Goodwill*
+![Black Dell OptiPlex 3040 desktop with Goodwill labels listing its specs and a $59.99 price](/img/DO_Optiplex.jpg "Where we started: A Dell Optiplex 3040 from Goodwill")
 
 The goal was to transform it into a capable desktop and gaming system, able to play AAA games and support home office use. 
 
@@ -121,9 +119,7 @@ Another issue I had was actually installing Windows. From Linux, there is no way
 
 ### The End Product
 
-![FrankenPlex](/img/FrankenPlex_Done.jpg)
-
-*The final product: The FrankenPlex*
+![The finished FrankenPlex, a desktop tower with a white front, stickers across its top and side, and a lit fan behind a mesh panel](/img/FrankenPlex_Done.jpg "The final product: The FrankenPlex")
 
 Transforming the Dell Optiplex 3040 into the "**FrankenPlex**" was a *great* project that resulted in a relatively powerful, custom-built desktop capable of handling intensive tasks and modern applications. Each component was selected to ensure compatibility and performance, making the FrankenPlex a unique and high-performing machine.
 

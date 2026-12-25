@@ -93,9 +93,7 @@ sources = newsapi.get_sources()
 
 Super cool, but I am a Google Workspace user and I'd like to pull from AppScript to get into a Google Sheet. After some tinkering.. say hello to getAgilenews:
 
-![getAgileNews: A list of Agile articles with URLs, dates, and sources.](/img/getagilenews.jpg)
-
-*Source: getAgileNews App Script Output*
+![getAgileNews: A list of Agile articles with URLs, dates, and sources.](/img/getagilenews.jpg "Source: getAgileNews App Script Output")
 
 Next time we'll see what we do with this!
 
