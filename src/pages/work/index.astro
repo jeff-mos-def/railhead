@@ -71,22 +71,23 @@ function formatDate(date: Date | string | number): string {
         </nav>
       </aside>
 
-      <div class="space-y-16" data-pagefind-ignore>
+      <div class="space-y-16" data-pagefind-body>
         {sections.map((section) => (
           <section id={section.id} class="animate scroll-mt-24">
-            <h2 class="section-title mb-8 flex items-baseline justify-between border-b-2 border-ink pb-2 text-2xl">
+            <h2 class="section-title mb-8 flex items-baseline justify-between border-b-2 border-ink pb-2 text-2xl" data-pagefind-ignore>
               {section.title}
               <span class="meta text-sm font-normal">{section.items.length}</span>
             </h2>
             <ol class="timeline">
               {section.items.map((entry) => (
-                <li id={entry.id} class="timeline-entry scroll-mt-28" data-current={entry.data.dateEnd === "Current" ? "true" : undefined}>
+                <li class="timeline-entry" data-current={entry.data.dateEnd === "Current" ? "true" : undefined}>
                   <span class="timeline-dot" aria-hidden="true" />
-                  <p class="meta text-xs">
+                  <p class="meta text-xs" data-pagefind-ignore>
                     {formatDate(entry.data.dateStart)} to{" "}
                     {entry.data.dateEnd === "Current" ? "Current" : formatDate(entry.data.dateEnd)}
                   </p>
-                  <h3 class="entry-company">{entry.data.company}</h3>
+                  {/* The id sits on the heading so search can link straight to a job */}
+                  <h3 id={entry.id} class="entry-company scroll-mt-[8.25rem]">{entry.data.company}</h3>
                   <p class="text-[0.95rem] text-muted">{entry.data.role}</p>
                   <div class="prose mt-3 max-w-none font-serif text-[1.02rem] leading-relaxed">
                     <entry.Content />
@@ -127,7 +128,7 @@ function formatDate(date: Date | string | number): string {
     isolation: isolate;
   }
 
-  /* Linked from the home page career line: briefly highlight the position that was jumped to. */
+  /* Linked from the home page career line and from search: briefly highlight the position that was jumped to. */
   .timeline-entry::after {
     content: "";
     position: absolute;
@@ -138,11 +139,11 @@ function formatDate(date: Date | string | number): string {
     background: transparent;
   }
 
-  .timeline-entry:target::after {
+  .timeline-entry:has(:target)::after {
     animation: entry-flash 2.4s ease-out;
   }
 
-  .timeline-entry:target .timeline-dot {
+  .timeline-entry:has(:target) .timeline-dot {
     animation: dot-pulse 1.2s ease-out 2;
   }
 
@@ -166,12 +167,12 @@ function formatDate(date: Date | string | number): string {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .timeline-entry:target::after {
+    .timeline-entry:has(:target)::after {
       animation: none;
       background: color-mix(in srgb, var(--c-accent) 10%, transparent);
     }
 
-    .timeline-entry:target .timeline-dot {
+    .timeline-entry:has(:target) .timeline-dot {
       animation: none;
     }
   }
@@ -192,7 +193,7 @@ function formatDate(date: Date | string | number): string {
     box-shadow: 0 0 0 4px var(--c-accent-wash);
   }
 
-  .timeline-entry:target .entry-company {
+  .entry-company:target {
     color: var(--c-accent-ink);
   }
 

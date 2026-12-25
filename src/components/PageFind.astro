@@ -37,6 +37,14 @@
       showImages: false,
       excerptLength: 15,
       resetStyles: false,
+      // On the Work and Education pages, list the matching entries under the result,
+      // each linking to its own spot. Posts and projects stay as a single result.
+      showSubResults: true,
+      processResult: (result) => {
+        const url = result.meta?.url || result.url;
+        if (!/^\/(work|education)\//.test(url)) result.sub_results = [{ url }];
+        return result;
+      },
     });
     el.dataset.initialized = "true";
   }
