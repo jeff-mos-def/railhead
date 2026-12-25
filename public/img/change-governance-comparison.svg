@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="100%" height="100%">
-  <text x="500" y="30" font-family="sans-serif" font-size="20" fill="#ffffff" text-anchor="middle">Change Governance: Old Model vs. New Model</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="100%" height="100%"><style>@media (prefers-color-scheme:light){.page-ink{fill:#162033!important}.page-red{fill:#b91c1c!important}.page-green{fill:#047857!important}.page-muted{fill:#5f6b7d!important}.edge-green{stroke:#047857!important}}</style>
+  <text class="page-ink" x="500" y="30" font-family="sans-serif" font-size="20" fill="#ffffff" text-anchor="middle">Change Governance: Old Model vs. New Model</text>
   
   <line x1="500" y1="60" x2="500" y2="580" stroke="#cccccc" stroke-dasharray="5,5" stroke-width="2"/>
 
-  <text x="250" y="80" font-family="sans-serif" font-size="16" fill="#ff6b6b" text-anchor="middle">Traditional (Pre-2022 / Enterprise Default)</text>
+  <text class="page-red" x="250" y="80" font-family="sans-serif" font-size="16" fill="#ff6b6b" text-anchor="middle">Traditional (Pre-2022 / Enterprise Default)</text>
   
   <g transform="translate(100, 110)">
     <rect width="300" height="40" rx="4" fill="#a63a3a" stroke="#ffffff" stroke-width="1"/>
@@ -38,9 +38,9 @@
     <text x="150" y="25" font-family="sans-serif" font-size="14" fill="#ffffff" text-anchor="middle">5. Maybe implement next FY</text>
   </g>
   
-  <text x="250" y="420" font-family="sans-serif" font-size="14" fill="#ff6b6b" text-anchor="middle">Timeline: 6-12+ months</text>
+  <text class="page-red" x="250" y="420" font-family="sans-serif" font-size="14" fill="#ff6b6b" text-anchor="middle">Timeline: 6-12+ months</text>
 
-  <text x="750" y="80" font-family="sans-serif" font-size="16" fill="#4ade80" text-anchor="middle">Competition Committee (CBA 2022)</text>
+  <text class="page-green" x="750" y="80" font-family="sans-serif" font-size="16" fill="#4ade80" text-anchor="middle">Competition Committee (CBA 2022)</text>
   
   <g transform="translate(600, 110)">
     <rect width="300" height="40" rx="4" fill="#114b3d" stroke="#ffffff" stroke-width="1"/>
@@ -61,15 +61,15 @@
     <text x="150" y="25" font-family="sans-serif" font-size="14" fill="#ffffff" text-anchor="middle">3. Final vote (majority rules)</text>
   </g>
   
-  <text x="750" y="325" font-family="sans-serif" font-size="12" fill="#4ade80" text-anchor="middle">Finalized before Spring Training</text>
-  <text x="750" y="340" font-family="sans-serif" font-size="12" fill="#4ade80" text-anchor="middle">reporting date</text>
+  <text class="page-green" x="750" y="325" font-family="sans-serif" font-size="12" fill="#4ade80" text-anchor="middle">Finalized before Spring Training</text>
+  <text class="page-green" x="750" y="340" font-family="sans-serif" font-size="12" fill="#4ade80" text-anchor="middle">reporting date</text>
 
   <g transform="translate(580, 360)">
-    <rect width="340" height="100" rx="4" fill="none" stroke="#4ade80" stroke-width="1"/>
-    <text x="170" y="25" font-family="sans-serif" font-size="13" fill="#ffffff" text-anchor="middle">Committee Composition</text>
-    <text x="170" y="45" font-family="sans-serif" font-size="12" fill="#cccccc" text-anchor="middle">4 Players + 6 Commissioner Reps</text>
-    <text x="170" y="60" font-family="sans-serif" font-size="12" fill="#cccccc" text-anchor="middle">+ 1 Umpire (majority vote)</text>
-    <text x="170" y="85" font-family="sans-serif" font-size="11" fill="#aaaaaa" text-anchor="middle">= Delivery Team + Stakeholders + End Users</text>
+    <rect class="edge-green" width="340" height="100" rx="4" fill="none" stroke="#4ade80" stroke-width="1"/>
+    <text class="page-ink" x="170" y="25" font-family="sans-serif" font-size="13" fill="#ffffff" text-anchor="middle">Committee Composition</text>
+    <text class="page-muted" x="170" y="45" font-family="sans-serif" font-size="12" fill="#cccccc" text-anchor="middle">4 Players + 6 Commissioner Reps</text>
+    <text class="page-muted" x="170" y="60" font-family="sans-serif" font-size="12" fill="#cccccc" text-anchor="middle">+ 1 Umpire (majority vote)</text>
+    <text class="page-muted" x="170" y="85" font-family="sans-serif" font-size="11" fill="#aaaaaa" text-anchor="middle">= Delivery Team + Stakeholders + End Users</text>
   </g>
 
   <defs>

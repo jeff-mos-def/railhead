@@ -27,9 +27,9 @@ Top 3 Priorities for Today:
 
 Photo of the Day:
 <figure>
-  <img src="https://cdn.esahubble.org/archives/images/screen/potw2522a.jpg" alt="NASA/ESA Hubble photo - Star-forming region in the Large Magellanic Cloud" style="max-width: 100%; height: auto; border-radius: 8px;">
+  <img src="https://cdn.esahubble.org/archives/images/screen/potw2522a.jpg" alt="Spiral galaxy with a bright, bar-shaped center and wide arms dotted with pink and blue star-forming regions" style="max-width: 100%; height: auto; border-radius: 8px;">
   <figcaption style="text-align: center; font-size: 0.9rem; color: var(--c-muted); margin-top: 0.5rem;">
-    NASA/ESA Hubble photo — Star-forming region in the Large Magellanic Cloud
+    NASA/ESA Hubble photo — Spiral galaxy NGC 685
   </figcaption>
 </figure>
 

@@ -156,7 +156,7 @@ Put the image on a line of its own. The alt text goes in the brackets and the ca
 ```markdown
 ![What the picture shows, for people who can't see it](/img/photo.jpg "The caption shown under it")
 ```
-Leave out the quoted part for no caption. Galleries take a list of images, each with a `src` and an `alt`.
+Leave out the quoted part for no caption. Clicking the image enlarges it and shows both. Galleries take a list of images, each with a `src` and an `alt`.
 
 ### Projects
 `src/content/projects/<folder>/index.md` or `index.mdx`
