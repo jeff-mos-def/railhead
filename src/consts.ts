@@ -8,6 +8,9 @@ export const SITE: Site = {
   NUM_PROJECTS_ON_HOMEPAGE: 3,
 };
 
+// Size in pixels of the pictures shown when a page is shared (see lib/shareCard.ts)
+export const SHARE_CARD = { WIDTH: 1200, HEIGHT: 630 };
+
 export const HOME: Metadata = {
   TITLE: "Home",
   DESCRIPTION: "Personal writing space of Jeff Camacho.",

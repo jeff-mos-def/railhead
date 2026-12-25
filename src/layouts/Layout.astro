@@ -8,9 +8,11 @@ import { SITE } from "@consts";
 type Props = {
   title: string;
   description: string;
+  // Picture shown when the page is shared. Defaults to the general card.
+  image?: string;
 };
 
-const { title, description } = Astro.props;
+const { title, description, image } = Astro.props;
 
 // Replace this with your actual Google Analytics ID
 const GOOGLE_ANALYTICS_ID = "G-NQ6ZWFT1NH";
@@ -19,7 +21,7 @@ const GOOGLE_ANALYTICS_ID = "G-NQ6ZWFT1NH";
 <!doctype html>
 <html lang="en">
   <head>
-    <Head title={`${title} | ${SITE.TITLE}`} description={description} />
+    <Head title={`${title} | ${SITE.TITLE}`} description={description} image={image} />
     <!-- Google Analytics -->
     <script define:vars={{ GOOGLE_ANALYTICS_ID }} is:inline>
       // Load the script programmatically

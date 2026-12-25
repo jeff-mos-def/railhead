@@ -3,6 +3,11 @@
 <script is:inline>
   // Comments are GitHub Discussions in jeff-mos-def/railhead (settings from giscus.app)
   function loadGiscus() {
+    // The listener below stays active for the whole visit, so this also runs on
+    // pages that have no comments box
+    const container = document.querySelector('.giscus');
+    if (!container) return;
+
     const existing = document.querySelector('.giscus-frame');
     if (existing) existing.remove();
 
@@ -17,11 +22,13 @@
     script.setAttribute('data-reactions-enabled', '1');
     script.setAttribute('data-emit-metadata', '0');
     script.setAttribute('data-input-position', 'bottom');
-    script.setAttribute('data-theme', 'dark');
+    // Start in the theme the page is showing. Head.astro handles later switches.
+    const isDark = document.documentElement.classList.contains('dark');
+    script.setAttribute('data-theme', isDark ? 'dark' : 'light');
     script.setAttribute('data-lang', 'en');
     script.crossOrigin = 'anonymous';
     script.async = true;
-    document.querySelector('.giscus').appendChild(script);
+    container.appendChild(script);
   }
 
   loadGiscus();
