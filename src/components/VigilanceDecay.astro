@@ -274,6 +274,41 @@
       const markerDetection: (number | null)[] = labels.map(() => null);
       const markerUndetected: (number | null)[] = labels.map(() => null);
 
+      /** Moves the operating point: the dots, the numbers and the note. */
+      const setPoint = (index: number): void => {
+        const p = points[index];
+        if (!p) return;
+
+        for (let i = 0; i < labels.length; i++) {
+          markerFailures[i] = null;
+          markerDetection[i] = null;
+          markerUndetected[i] = null;
+        }
+        markerFailures[index] = p.failures;
+        markerDetection[index] = p.detection;
+        markerUndetected[index] = p.undetected;
+
+        if (label) label.textContent = 'Automation reliability: ' + p.label;
+        if (statFailures) statFailures.textContent = p.failures.toFixed(1);
+        if (statDetection) statDetection.textContent = p.detection.toFixed(1) + '%';
+        if (statUndetected) statUndetected.textContent = p.undetected.toFixed(2);
+
+        if (note) {
+          const first = points[0];
+          const failureDrop = first.failures / p.failures;
+          const undetectedDrop = first.undetected / p.undetected;
+          note.textContent =
+            'Compared with 90% reliability, failures are down ' +
+            failureDrop.toFixed(1) +
+            'x while undetected failures are down only ' +
+            undetectedDrop.toFixed(1) +
+            'x. The gap is the monitor losing the ability to see a signal that has become rare.';
+        }
+      };
+
+      // Before the chart is made, or its opening animation starts the dots on the bottom axis and leaves them there.
+      setPoint(Number(slider.value));
+
       const colors = readColors(root);
       const lineColors = datasetColors(colors);
 
@@ -342,44 +377,12 @@
         options: buildOptions(colors),
       });
 
-      const update = (index: number): void => {
-        const p = points[index];
-        if (!p) return;
-
-        for (let i = 0; i < labels.length; i++) {
-          markerFailures[i] = null;
-          markerDetection[i] = null;
-          markerUndetected[i] = null;
-        }
-        markerFailures[index] = p.failures;
-        markerDetection[index] = p.detection;
-        markerUndetected[index] = p.undetected;
-
-        chart.data.datasets[3].data = markerFailures;
-        chart.data.datasets[4].data = markerUndetected;
-        chart.data.datasets[5].data = markerDetection;
+      slider.addEventListener('input', () => {
+        setPoint(Number(slider.value));
+        // An opening animation that is still running would overwrite the dots' new position.
+        chart.stop();
         chart.update('none');
-
-        if (label) label.textContent = 'Automation reliability: ' + p.label;
-        if (statFailures) statFailures.textContent = p.failures.toFixed(1);
-        if (statDetection) statDetection.textContent = p.detection.toFixed(1) + '%';
-        if (statUndetected) statUndetected.textContent = p.undetected.toFixed(2);
-
-        if (note) {
-          const first = points[0];
-          const failureDrop = first.failures / p.failures;
-          const undetectedDrop = first.undetected / p.undetected;
-          note.textContent =
-            'Compared with 90% reliability, failures are down ' +
-            failureDrop.toFixed(1) +
-            'x while undetected failures are down only ' +
-            undetectedDrop.toFixed(1) +
-            'x. The gap is the monitor losing the ability to see a signal that has become rare.';
-        }
-      };
-
-      slider.addEventListener('input', () => update(Number(slider.value)));
-      update(Number(slider.value));
+      });
 
       // Redraw in the other colors when the site theme switches.
       let wasDark = document.documentElement.classList.contains('dark');

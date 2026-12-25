@@ -12,7 +12,7 @@
 
 <script>
   class LightboxHandler {
-    private lightbox: HTMLElement;
+    readonly lightbox: HTMLElement;
     private lightboxImg: HTMLImageElement;
     private closeBtn: HTMLButtonElement;
     private prevBtn: HTMLButtonElement;
@@ -20,9 +20,10 @@
     private images: HTMLImageElement[];
     private currentIndex: number;
     private imageClickHandlers: Map<HTMLImageElement, (e: MouseEvent) => void>;
+    private documentListeners: AbortController;
 
-    constructor() {
-      this.lightbox = document.getElementById('lightbox') as HTMLElement;
+    constructor(lightbox: HTMLElement) {
+      this.lightbox = lightbox;
       this.lightboxImg = document.getElementById('lightbox-image') as HTMLImageElement;
       this.closeBtn = document.getElementById('close-lightbox') as HTMLButtonElement;
       this.prevBtn = document.getElementById('prev-image') as HTMLButtonElement;
@@ -30,6 +31,7 @@
       this.images = [];
       this.currentIndex = 0;
       this.imageClickHandlers = new Map();
+      this.documentListeners = new AbortController();
 
       this.init();
     }
@@ -37,17 +39,18 @@
     private init(): void {
       this.setupImages();
 
-      document.addEventListener('astro:page-load', () => {
-        this.setupImages();
-      });
-
       // Mermaid diagrams are drawn after the page loads, so pick them up then
       document.addEventListener('mermaid:rendered', () => {
         this.setupImages();
-      });
+      }, { signal: this.documentListeners.signal });
     }
 
-    private setupImages(): void {
+    /** The document outlives a page change, so its listeners have to be taken off by hand. */
+    destroy(): void {
+      this.documentListeners.abort();
+    }
+
+    setupImages(): void {
       if (this.imageClickHandlers.size > 0) {
         this.imageClickHandlers.forEach((handler, img) => {
           img.removeEventListener('click', handler);
@@ -129,7 +132,7 @@
               break;
           }
         }
-      });
+      }, { signal: this.documentListeners.signal });
     }
 
     private openLightbox(index: number): void {
@@ -185,13 +188,24 @@
     }
   }
 
+  let current: LightboxHandler | undefined;
+
+  // Every page change brings new elements, and some pages have no lightbox at all
+  function initLightbox(): void {
+    const lightbox = document.getElementById('lightbox');
+    if (current && current.lightbox === lightbox) {
+      current.setupImages();
+      return;
+    }
+    current?.destroy();
+    current = lightbox ? new LightboxHandler(lightbox) : undefined;
+  }
+
   // Initialize lightbox immediately
-  new LightboxHandler();
+  initLightbox();
 
   // Also initialize on view transitions
-  document.addEventListener('astro:page-load', () => {
-    new LightboxHandler();
-  });
+  document.addEventListener('astro:page-load', initLightbox);
 </script>
 
 <style>
