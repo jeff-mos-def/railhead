@@ -24,7 +24,7 @@
 - Canonical URLs plus Open Graph and Twitter card meta tags
 - Client-side page transitions with Astro's `ClientRouter`
 - Image lightbox on posts and projects
-- Mermaid diagrams rendered to SVG at build time
+- Mermaid diagrams, drawn in the browser
 - Copy buttons on code blocks
 
 ### Interactive components
@@ -37,7 +37,7 @@ MDX posts can embed the components in `src/components`, including roadmap timeli
 - [Astro](https://astro.build) 7, with MDX, React, and sitemap integrations
 - [Tailwind CSS](https://tailwindcss.com) 4 with the typography plugin
 - [Pagefind](https://pagefind.app) for static search
-- [rehype-mermaid](https://github.com/remcohaszing/rehype-mermaid) with Playwright Chromium for diagrams
+- [Mermaid](https://mermaid.js.org) for diagrams, with [rehype-mermaid](https://github.com/remcohaszing/rehype-mermaid) preparing the code blocks
 - Shiki syntax highlighting using the `css-variables` theme
 - Fonts: Archivo (headings and interface), Source Serif 4 (reading text), Geist Mono (code)
 
@@ -49,14 +49,13 @@ Astro 7 requires Node.js 22.23.4 or newer.
 
 1. Clone the repository
 ```bash
-git clone https://github.com/jeff-mos-def/jeffcamacho-micro.git
-cd jeffcamacho-micro
+git clone https://github.com/jeff-mos-def/railhead.git
+cd railhead
 ```
 
-2. Install dependencies, plus the Chromium build that Mermaid rendering needs
+2. Install dependencies
 ```bash
 npm install
-npx playwright install chromium
 ```
 
 3. Start the development server
@@ -186,7 +185,7 @@ type: work                         # work, entrepreneurial, or volunteer
 ---
 institution: "Institution Name"
 degree: "Degree or Certification Name"
-field: "Field"
+field: "Field"                     # optional, leave out when the degree already names it
 type: "certification"              # education, certification, or certificate
 dateStart: YYYY                    # optional
 dateEnd: YYYY                      # optional, or "Current"
@@ -202,7 +201,7 @@ expired: true                      # optional, labels it on the Education page a
 
 `wrangler.jsonc` deploys the built `dist` folder as static assets under the Worker name `railhead`, and serves `404.html` for missing pages. The Worker name in the Cloudflare dashboard has to match the `name` in `wrangler.jsonc`.
 
-- **Build command:** `npx playwright install chromium && npm run build`
+- **Build command:** `npm run build`
 - **Deploy command:** `npx wrangler deploy`
 
 ---
