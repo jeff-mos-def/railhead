@@ -70,24 +70,25 @@ const sections = [
         </nav>
       </aside>
 
-      <div class="space-y-16" data-pagefind-ignore>
+      <div class="space-y-16" data-pagefind-body>
         {sections.map((section) => (
           <section id={section.id} class="animate scroll-mt-24">
-            <h2 class="section-title flex items-baseline justify-between border-b-2 border-ink pb-2 text-2xl">
+            <h2 class="section-title flex items-baseline justify-between border-b-2 border-ink pb-2 text-2xl" data-pagefind-ignore>
               {section.title}
               <span class="meta text-sm font-normal">{section.items.length}</span>
             </h2>
             <ul class="divide-y divide-line">
               {section.items.map((entry) => (
-                <li id={entry.id} class="entry grid scroll-mt-24 gap-x-6 gap-y-1 py-6 sm:grid-cols-[6.5rem_minmax(0,1fr)]">
-                  <p class="meta pt-0.5 text-xs sm:text-right">
+                <li class="entry grid gap-x-6 gap-y-1 py-6 sm:grid-cols-[6.5rem_minmax(0,1fr)]">
+                  <p class="meta pt-0.5 text-xs sm:text-right" data-pagefind-ignore>
                     {entry.data.type === "education" && entry.data.dateStart
                       ? `${entry.data.dateStart} to ${entry.data.dateEnd}`
                       : ""}
                   </p>
                   <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                      <h3 class="entry-title">
+                      {/* The id sits on the heading so search can link straight to an entry */}
+                      <h3 id={entry.id} class="entry-title scroll-mt-[7.5rem]">
                         {entry.data.type === "education" ? `${entry.data.degree} in ${entry.data.field}` : entry.data.degree}
                       </h3>
                       {entry.data.expired && <span class="expired-badge">Expired</span>}
@@ -124,8 +125,8 @@ const sections = [
     color: var(--c-muted);
   }
 
-  /* Linked from the home page credential pills: briefly highlight the entry that was jumped to. */
-  .entry:target {
+  /* Linked from the home page credential pills and from search: briefly highlight the entry that was jumped to. */
+  .entry:has(:target) {
     animation: entry-flash 2.4s ease-out;
     border-radius: 0.5rem;
   }
@@ -141,7 +142,7 @@ const sections = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .entry:target {
+    .entry:has(:target) {
       animation: none;
       background: color-mix(in srgb, var(--c-accent) 10%, transparent);
     }
