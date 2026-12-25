@@ -10,9 +10,7 @@ draft: false  # optional, defaults to false
 
 <br/><br/>
 
-<img src="/img/LIAWS.jpg" alt="LinkedIn Agile Workshop">
-
-<p><em>The KEY Community: Agile Workshop</em></p>
+![Flyer for The KEY Community's virtual Scrum and Agile workshop with Jeff Camacho, December 17, 2024, 6:30 to 8 PM CST](/img/LIAWS.jpg "The KEY Community: Agile Workshop")
 
 ---
 

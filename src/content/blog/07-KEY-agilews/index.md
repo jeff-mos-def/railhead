@@ -12,9 +12,7 @@ draft: false
 
 ---
 
-<img src="/img/agilews.jpeg" alt="LinkedIn Agile Workshop">
-
-<p><em>The KEY Community: Agile Workshop</em></p>
+![Workshop slide explaining the Sprint and its four Scrum events, with the presenter on video in the corner](/img/agilews.jpeg "The KEY Community: Agile Workshop")
 
 ---
 

@@ -6,6 +6,7 @@ import rehypeMermaid from "rehype-mermaid";
 import tailwindcss from "@tailwindcss/vite";
 import { unified } from "@astrojs/markdown-remark";
 import rehypeSignOff from "./src/lib/rehypeSignOff.mjs";
+import rehypeCaption from "./src/lib/rehypeCaption.mjs";
 
 // https://astro.build/config
 export default defineConfig({
@@ -24,7 +25,7 @@ export default defineConfig({
       theme: "css-variables",
     },
     processor: unified(),
-    rehypePlugins: [[rehypeMermaid, { strategy: "pre-mermaid" }], rehypeSignOff],
+    rehypePlugins: [[rehypeMermaid, { strategy: "pre-mermaid" }], rehypeSignOff, rehypeCaption],
   },
   vite: {
     plugins: [tailwindcss()],

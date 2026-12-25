@@ -23,7 +23,7 @@
 - RSS feed at `/rss.xml` and an automatic sitemap
 - Canonical URLs plus Open Graph and Twitter card meta tags
 - Client-side page transitions with Astro's `ClientRouter`
-- Image lightbox on posts and projects
+- Image captions, and an image lightbox, on posts and projects
 - Mermaid diagrams, drawn in the browser
 - Copy buttons on code blocks
 
@@ -150,6 +150,13 @@ projectBoard: "https://github.com/..."    # optional
 draft: false                              # optional
 ---
 ```
+
+### Images
+Put the image on a line of its own. The alt text goes in the brackets and the caption goes in quotes after the path:
+```markdown
+![What the picture shows, for people who can't see it](/img/photo.jpg "The caption shown under it")
+```
+Leave out the quoted part for no caption. Galleries take a list of images, each with a `src` and an `alt`.
 
 ### Projects
 `src/content/projects/<folder>/index.md` or `index.mdx`

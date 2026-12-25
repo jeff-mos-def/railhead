@@ -14,6 +14,8 @@ export const GET: APIRoute = async () => {
         excerpt: (p.body ?? "")
           .replace(/^---[\s\S]*?---/, "")
           .replace(/```[\s\S]*?```/g, "")
+          .replace(/!\[[^\]]*\]\([^)]*\)/g, "") // images
+          .replace(/<\/?[a-z][^>]*>/gi, " ") // HTML tags
           .replace(/\[\[([^\]|]+)\|?([^\]]*)\]\]/g, "$2$1")
           .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
           .replace(/[#>*_`]/g, "")

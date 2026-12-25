@@ -24,8 +24,7 @@ Selection is multi select and compounding. Checking a tag narrows the posts to t
 
 The part I like most is the cascade. Once a tag is selected, every tag that shares no posts with it gets dropped from the list entirely, and the top ten window refills from whatever survives. Each selection leaves you with a smaller, still valid set of choices instead of a wall of tags that would return nothing.
 
-![Blog tag filter](/img/blog-tag-filter.png)
-*Blog tag filter*
+![Blog page with archive links by month on the left and tag checkboxes with post counts on the right](/img/blog-tag-filter.png "Blog tag filter")
 
 ---
 
@@ -35,8 +34,7 @@ Projects are grouped by status: Doing, To Do, Done, Backlog, and OBE. Same idea 
 
 One difference in the logic. A project has exactly one status, so compounding filters would return nothing the moment you checked two boxes. The status filters are inclusive instead. Check Doing and Done and you get both sections. Statuses with zero projects are left out of the filter list, since a checkbox that can only ever produce a blank page is not a control, it is a trap.
 
-![Projects status filter](/img/projects-status-filter.png)
-*Projects status filter*
+![Projects page with checkboxes for Doing, Done, and OBE, each with a project count](/img/projects-status-filter.png "Projects status filter")
 
 ---
 
@@ -44,8 +42,7 @@ One difference in the logic. A project has exactly one status, so compounding fi
 
 Education has three fixed sections, Education, Certifications, and Certificates, and there is nothing meaningful to filter here. This page just needed the jump links out of the way, so it gets a left sidebar with the section list and a count next to each one. Sections with no entries do not appear in the nav.
 
-![Education section nav](/img/education-section-nav.png)
-*Education section nav*
+![Education page with a left sidebar linking to Education, Certifications, and Certificates, each with a count](/img/education-section-nav.png "Education section nav")
 
 ---
 
@@ -53,8 +50,7 @@ Education has three fixed sections, Education, Certifications, and Certificates,
 
 Work follows the same pattern with Work Experience, Entrepreneurial Experience, and Volunteer Experience. Sticky left nav, counts, no filters.
 
-![Work section nav](/img/work-section-nav.png)
-*Work section nav*
+![Work page with a left sidebar linking to Work, Entrepreneurial, and Volunteer Experience, each with a count](/img/work-section-nav.png "Work section nav")
 
 ## Day After edits
 
@@ -66,8 +62,7 @@ Two behaviors here that the other pages do not have. The current section highlig
 
 One thing to note: I have not built a proper scroll to top control yet. There is a native one in the theme that renders inline at the end of each post, and it works, but it is not fixed or sticky, so you have to reach the bottom to use it. In the meantime the `Top` entry at the head of the outline points at `#top`, an id I put on the Back to blog wrapper, which takes the reader back to the top of the article from wherever they are.
 
-![Blog content sidebar nav](/img/blog-content-sidebar.png)
-*Blog sidebar nav*
+![Blog post with a sidebar on the left listing its sections](/img/blog-content-sidebar.png "Blog sidebar nav")
 
 ---
 
