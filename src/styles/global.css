@@ -103,6 +103,22 @@ html.scrolled header.site-header {
   border-bottom-color: var(--c-line);
 }
 
+/* On phones the menu wraps to two rows, which is too tall to keep pinned over the
+   page. It scrolls away instead, so jumps to a section need less room above them. */
+@media (max-width: 639px) {
+  html {
+    scroll-padding-top: 1rem;
+  }
+
+  header.site-header {
+    position: absolute;
+  }
+
+  html.scrolled header.site-header {
+    border-bottom-color: transparent;
+  }
+}
+
 main {
   @apply flex-1 pb-24 pt-32;
 }
