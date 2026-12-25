@@ -49,14 +49,17 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    date: z.coerce.date().default(new Date()),
+    date: z.coerce.date().optional(),
     startDate: z.coerce.date(),
     endDate: z.union([z.coerce.date(), z.literal('TBD')]).optional(),
     draft: z.boolean().optional(),
     demoURL: z.string().optional(),
     repoURL: z.string().optional(),
     status: z.enum(['To Do', 'Doing', 'Done', 'OBE', 'Backlog']).default('To Do'),
-  }),
+  })
+    // Without a date of its own, a project is dated by when it started. The build
+    // date would put it back at the top of the RSS feed on every deploy.
+    .transform((project) => ({ ...project, date: project.date ?? project.startDate })),
 });
 
 export const collections = { work, blog, projects, education };
