@@ -1,9 +1,12 @@
 ---
-// Names embedded Bluesky posts for screen readers. Bluesky's script swaps each
-// quoted post for an <iframe> without a title after the page loads.
+// Bluesky's script swaps each quoted post for an <iframe>, but only the first time
+// it runs. This runs it again after a click from one post to another, and names
+// each <iframe> for screen readers, because Bluesky leaves them without a title.
 ---
 
 <script>
+  type BlueskyWindow = Window & { bluesky?: { scan: () => void } };
+
   const observer = new MutationObserver(addTitles);
 
   function addTitles() {
@@ -17,6 +20,7 @@
     observer.disconnect();
     const article = document.querySelector("article:has(.bluesky-embed)");
     if (!article) return;
+    (window as BlueskyWindow).bluesky?.scan();
     addTitles();
     observer.observe(article, { childList: true, subtree: true });
   });

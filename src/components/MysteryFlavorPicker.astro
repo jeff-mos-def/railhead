@@ -127,6 +127,7 @@ const xEnd = X0 + T_END * (X1 - X0);     // 532
 <style>
   .mf-proc {
     --mf-accent: var(--accent, #cc3366);
+    --mf-accent-text: #a3244d;
     --mf-border: var(--border, rgba(127, 127, 127, 0.25));
     --mf-fg: var(--text-color, var(--foreground, currentColor));
     --mf-muted: color-mix(in srgb, var(--mf-fg) 78%, transparent);
@@ -138,6 +139,7 @@ const xEnd = X0 + T_END * (X1 - X0);     // 532
     background: var(--secondary-bg, rgba(127, 127, 127, 0.06));
     line-height: 1.5;
   }
+  :global(.dark) .mf-proc { --mf-accent-text: #f28bab; }
   .mf-cap { font-weight: 700; margin-bottom: 0.9rem; }
 
   .mf-pickers {
@@ -149,7 +151,7 @@ const xEnd = X0 + T_END * (X1 - X0);     // 532
   }
   .mf-field { display: flex; flex-direction: column; gap: 0.3rem; flex: 1 1 170px; }
   .mf-field-label {
-    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.7;
+    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.85;
   }
   .mf-field select {
     padding: 0.45rem 0.55rem; border: 1px solid var(--mf-border); border-radius: 8px;
@@ -168,16 +170,16 @@ const xEnd = X0 + T_END * (X1 - X0);     // 532
   .mf-band { fill: color-mix(in srgb, var(--mf-accent) 12%, transparent); }
   .mf-divider { stroke: color-mix(in srgb, var(--mf-accent) 40%, transparent); stroke-width: 1; stroke-dasharray: 4 4; }
   .mf-qmark { fill: var(--mf-accent); font-size: 40px; font-weight: 800; }
-  .mf-bandlabel { fill: var(--mf-accent); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .mf-bandlabel { fill: var(--mf-accent-text); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; }
   .mf-zone { fill: var(--mf-fg); font-size: 12px; font-weight: 600; }
-  .mf-zone-mid { fill: var(--mf-accent); }
+  .mf-zone-mid { fill: var(--mf-accent-text); }
   .mf-tick { fill: var(--mf-muted); font-size: 10px; }
   .mf-playline { stroke: var(--mf-fg); stroke-width: 1.5; opacity: 0.5; }
   .mf-popstick { stroke: var(--mf-muted); stroke-width: 2; }
   .mf-pop { stroke: rgba(0,0,0,0.25); stroke-width: 1.5; fill: #e9d18a; }
 
   .mf-readout { margin-top: 0.5rem; }
-  .mf-readout-head { margin: 0 0 0.6rem; font-weight: 700; color: var(--mf-accent); }
+  .mf-readout-head { margin: 0 0 0.6rem; font-weight: 700; color: var(--mf-accent-text); }
   .mf-bars { display: flex; flex-direction: column; gap: 0.45rem; }
   .mf-bar-row { display: flex; align-items: center; gap: 0.6rem; }
   .mf-bar-name { flex: 0 0 8.5rem; font-size: 0.85rem; }
@@ -191,7 +193,7 @@ const xEnd = X0 + T_END * (X1 - X0);     // 532
   .mf-controls { display: flex; align-items: center; gap: 0.9rem; margin-top: 1.1rem; }
   .mf-play {
     padding: 0.5rem 0.9rem; border: 1px solid var(--mf-accent); border-radius: 8px;
-    background: transparent; color: var(--mf-accent); font: inherit; font-weight: 600;
+    background: transparent; color: var(--mf-accent-text); font: inherit; font-weight: 600;
     cursor: pointer; white-space: nowrap; transition: background 0.15s ease, color 0.15s ease;
   }
   .mf-play:hover { background: var(--mf-accent); color: #fff; }
